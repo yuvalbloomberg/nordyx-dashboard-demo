@@ -1,0 +1,2688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nordyx — Overview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#6366F1;
+  --indigo-deep:#4F46E5;
+  --indigo-soft:#EEF2FF;
+  --ink:#1E1B4B;
+  --ink-2:#4B4B63;
+  --ink-3:#8A8AA3;
+  --bg:#F7F7FB;
+  --card:#FFFFFF;
+  --line:#E8E8F2;
+  --green:#10B981;
+  --green-soft:#ECFDF5;
+  --amber:#F59E0B;
+  --amber-soft:#FFFBEB;
+  --radius:14px;
+  --shadow:0 1px 2px rgba(30,27,75,.05),0 4px 16px rgba(30,27,75,.06);
+  --shadow-lift:0 4px 8px rgba(30,27,75,.08),0 12px 32px rgba(99,102,241,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit}
+.app{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
+.side{background:var(--ink);color:#C9C9E4;padding:20px 14px;display:flex;flex-direction:column;gap:2px;position:sticky;top:0;height:100vh;overflow-y:auto}
+.logo{display:flex;align-items:center;gap:10px;padding:4px 10px 22px}
+.logo-mark{width:30px;height:30px;border-radius:9px;background:var(--indigo);display:grid;place-items:center;font-family:'Sora';font-weight:700;color:#fff;font-size:15px}
+.logo-name{font-family:'Sora';font-weight:600;color:#fff;font-size:16px}
+.side-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#8585B0;padding:16px 10px 6px;font-weight:600}
+.nav-item{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;font-size:13.5px;font-weight:500;color:#C9C9E4;border:none;background:none;width:100%;text-align:left;transition:background .15s,color .15s}
+.nav-item:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-item .dot{width:7px;height:7px;border-radius:50%;flex:none}
+.dot.full{background:var(--green)}
+.dot.part{background:var(--amber)}
+.dot.none{background:transparent;border:1.5px dashed #8585B0}
+.nav-item .n{margin-left:auto;font-size:11px;color:#8585B0;font-variant-numeric:tabular-nums}
+.badge-ai{margin-left:auto;font-size:9.5px;font-weight:700;letter-spacing:.06em;background:linear-gradient(120deg,#818CF8,#C084FC);color:#fff;border-radius:5px;padding:2px 6px}
+.side-foot{margin-top:auto;padding:14px 12px;background:rgba(255,255,255,.05);border-radius:12px;font-size:12px;color:#A7A7CC}
+.side-foot strong{color:#fff;font-weight:600;display:block;margin-bottom:3px}
+.main{padding:0 36px 56px}
+.topbar{display:flex;align-items:center;gap:14px;padding:18px 0;border-bottom:1px solid var(--line);margin-bottom:26px}
+.crumb{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+.search{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:7px 12px;color:var(--ink-3);font-size:13px;width:230px}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--indigo-soft);color:var(--indigo-deep);display:grid;place-items:center;font-size:12px;font-weight:700}
+.btn{border-radius:10px;padding:9px 16px;font-size:13.5px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);transition:all .15s}
+.btn:hover{border-color:var(--indigo);color:var(--indigo-deep)}
+.btn-primary{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.btn-primary:hover{background:var(--indigo-deep);color:#fff;box-shadow:var(--shadow-lift)}
+.btn-sm{padding:7px 13px;font-size:12.5px}
+.btn-lg{padding:12px 22px;font-size:15px;border-radius:12px}
+.btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+.health{display:flex;align-items:center;gap:14px;margin-bottom:30px;flex-wrap:wrap}
+.health h1{font-family:'Sora';font-size:24px;font-weight:600;letter-spacing:-.01em}
+.health-status{display:flex;align-items:center;gap:8px;background:var(--green-soft);color:#047857;border:1px solid #A7F3D0;border-radius:999px;padding:5px 14px;font-size:12.5px;font-weight:600}
+.pulse{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.45)}70%{box-shadow:0 0 0 7px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
+.health-sub{width:100%;color:var(--ink-2);font-size:14px}
+.health-sub b{font-weight:600;color:var(--ink)}
+.top-actions{margin-left:auto;display:flex;gap:10px}
+.journey{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:26px;overflow:hidden}
+.rail-head{display:flex;align-items:baseline;gap:12px;padding:24px 28px 0}
+.rail-head h2{font-family:'Sora';font-size:16px;font-weight:600}
+.rail-head span{font-size:12.5px;color:var(--ink-3)}
+.legend{margin-left:auto;display:flex;gap:16px;font-size:11.5px;color:var(--ink-2)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}
+.rail{display:grid;grid-template-columns:repeat(6,1fr);position:relative;padding:24px 28px 0}
+.rail::before{content:"";position:absolute;top:48px;left:11%;right:11%;height:2px;background:var(--line);z-index:0}
+.stage{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 8px 20px;background:none;border:none;border-bottom:3px solid transparent;transition:transform .15s}
+.stage:hover{transform:translateY(-2px)}
+.stage.selected{border-bottom-color:var(--indigo)}
+.stage-node{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:19px;margin-bottom:10px;border:2px solid transparent;background:var(--bg);transition:box-shadow .15s}
+.stage.selected .stage-node{box-shadow:0 0 0 4px var(--indigo-soft)}
+.stage.full .stage-node{background:var(--green-soft);border-color:var(--green)}
+.stage.part .stage-node{background:var(--amber-soft);border-color:var(--amber)}
+.stage.none .stage-node{background:#fff;border:2px dashed #C9C9DC}
+.stage-name{font-family:'Sora';font-size:13.5px;font-weight:600;margin-bottom:2px}
+.stage-q{font-size:11.5px;color:var(--ink-3);margin-bottom:8px}
+.stage-chip{font-size:10.5px;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:3px 8px}
+.stage.full .stage-chip{background:var(--green-soft);color:#047857}
+.stage.part .stage-chip{background:var(--amber-soft);color:#B45309}
+.stage.none .stage-chip{background:#F1F1F7;color:var(--ink-3)}
+.next-pin{font-size:9.5px;font-weight:800;letter-spacing:.12em;color:var(--indigo-deep);background:var(--indigo-soft);border:1px solid #C7D2FE;padding:3px 9px;border-radius:6px;white-space:nowrap;margin-top:8px}
+.panel{border-top:1px solid var(--line);background:#FBFBFE;padding:24px 28px 28px}
+.panel-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.panel-head h3{font-family:'Sora';font-size:17px;font-weight:600}
+.panel-count{font-size:12px;font-weight:600;color:var(--indigo-deep);background:var(--indigo-soft);border-radius:999px;padding:3px 11px}
+.panel-desc{font-size:13.5px;color:var(--ink-2);margin-bottom:18px;max-width:640px}
+.reco{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,var(--indigo-soft),#fff 70%);border:1.5px solid var(--indigo);border-radius:12px;padding:13px 16px;margin-bottom:18px;font-size:13.5px}
+.reco b{font-weight:700}
+.reco .btn{margin-left:auto;flex:none}
+.reco-why{color:var(--ink-2);font-size:12.5px}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px}
+.appcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:17px;display:flex;flex-direction:column;gap:9px;transition:box-shadow .2s,border-color .2s}
+.appcard:hover{box-shadow:var(--shadow-lift);border-color:#C7D2FE}
+.a-icon{width:34px;height:34px;border-radius:9px;background:var(--indigo-soft);display:grid;place-items:center;font-size:16px;flex:none}
+.appcard-top{display:flex;align-items:center;gap:10px}
+.a-name{font-weight:600;font-size:14px}
+.a-status{margin-left:auto;font-size:10.5px;font-weight:700;letter-spacing:.03em;border-radius:6px;padding:3px 8px}
+.a-status.on{background:var(--green-soft);color:#047857}
+.a-status.off{background:#F1F1F7;color:var(--ink-3)}
+.a-desc{font-size:12.5px;color:var(--ink-2);flex:1}
+.a-foot{display:flex;align-items:center;gap:8px}
+.a-rules{font-size:11.5px;color:var(--ink-3)}
+.a-rules b{color:var(--ink-2)}
+.a-cta{margin-left:auto}
+.rules-hint{margin-top:18px;display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px dashed #C7D2FE;border-radius:12px;padding:13px 16px;font-size:12.5px;color:var(--ink-2);max-width:720px}
+.rules-hint .bulb{font-size:16px;line-height:1}
+.rules-hint b{color:var(--ink)}
+.footnote{font-size:12px;color:var(--ink-3);text-align:center;padding-top:8px}
+.footnote b{color:var(--ink-2)}
+.back{display:inline-flex;align-items:center;gap:7px;background:none;border:none;color:var(--indigo-deep);font-weight:600;font-size:13.5px;margin-bottom:18px;padding:0}
+.back:hover{text-decoration:underline}
+.stage-strip{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ink-2);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 13px;margin-bottom:16px}
+.stage-strip i{width:7px;height:7px;border-radius:50%;background:var(--indigo)}
+.apphero{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;margin-bottom:26px}
+.apphero-info{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px}
+.apphero-top{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.apphero .a-icon{width:46px;height:46px;font-size:22px;border-radius:12px}
+.apphero h1{font-family:'Sora';font-size:22px;font-weight:600;letter-spacing:-.01em}
+.apphero-what{font-size:14px;color:var(--ink-2);margin-bottom:16px}
+.bullets{display:flex;flex-direction:column;gap:9px;font-size:13px;color:var(--ink-2)}
+.bullets div{display:flex;gap:9px;align-items:flex-start}
+.bullets .ck{color:var(--green);font-weight:700}
+.addrule-strip{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 16px;margin-bottom:22px;font-size:13.5px}
+.addrule-strip .a-icon{width:34px;height:34px;font-size:16px}
+.preview{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column}
+.preview-label{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:700;margin-bottom:12px}
+.store-mock{position:relative;flex:1;min-height:270px;background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.store-bar{height:26px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:5px;padding:0 10px;flex:none}
+.store-bar i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.store-stage{position:relative;flex:1;display:flex;flex-direction:column;overflow:hidden}
+.dim{padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px;filter:blur(1px);opacity:.5;flex:1}
+.ph{background:#fff;border:1px solid var(--line);border-radius:8px;min-height:56px}
+@keyframes pop{from{transform:scale(.88);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes slideDown{from{transform:translateY(-100%)}to{transform:translateY(0)}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes slideLeft{from{transform:translateX(100%)}to{transform:translateX(0)}}
+.pv-topbar{background:var(--ink);color:#fff;font-size:11.5px;font-weight:600;text-align:center;padding:7px 10px;animation:slideDown .45s ease;flex:none}
+.pv-banner{margin:12px 12px 0;background:var(--indigo-soft);border:1px solid #C7D2FE;color:var(--indigo-deep);font-size:11.5px;font-weight:600;border-radius:9px;padding:9px 12px;text-align:center;animation:pop .45s ease}
+.pv-modal{position:absolute;inset:0;display:grid;place-items:center;background:rgba(30,27,75,.28)}
+.pv-modal-card{background:#fff;border-radius:14px;box-shadow:0 18px 50px rgba(30,27,75,.3);padding:20px 22px;width:76%;text-align:center;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.pv-modal-card h4{font-family:'Sora';font-size:15px;margin-bottom:5px}
+.pv-modal-card p{font-size:11.5px;color:var(--ink-2);margin-bottom:10px}
+.pv-code{font-family:'JetBrains Mono';font-size:11.5px;background:var(--indigo-soft);color:var(--indigo-deep);border-radius:7px;padding:4px 10px;display:inline-block;margin-bottom:10px}
+.pv-toast{position:absolute;left:12px;bottom:12px;background:#fff;border:1px solid var(--line);border-radius:11px;box-shadow:0 10px 28px rgba(30,27,75,.16);padding:10px 13px;font-size:11.5px;display:flex;gap:9px;align-items:center;animation:slideUp .45s ease;max-width:78%}
+.pv-toast .t-ico{width:26px;height:26px;border-radius:8px;background:var(--indigo-soft);display:grid;place-items:center;font-size:13px;flex:none}
+.pv-product{margin:14px auto 0;background:#fff;border:1px solid var(--line);border-radius:11px;padding:13px;width:74%;font-size:11.5px;animation:pop .4s ease}
+.pv-product .pp-img{height:54px;background:var(--bg);border:1px solid var(--line);border-radius:8px;margin-bottom:9px}
+.pv-product .pp-name{font-weight:600;font-size:12px;margin-bottom:6px}
+.pv-chip{display:inline-block;font-size:10.5px;font-weight:700;border-radius:6px;padding:3px 8px}
+.pv-chip.hot{background:var(--amber-soft);color:#B45309}
+.pv-chip.soft{background:var(--indigo-soft);color:var(--indigo-deep)}
+.pv-bottombar{position:absolute;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(30,27,75,.08);padding:9px 12px;display:flex;align-items:center;gap:9px;font-size:11.5px;animation:slideUp .45s ease}
+.pv-progress{height:7px;background:var(--indigo-soft);border-radius:999px;overflow:hidden;flex:1}
+.pv-progress i{display:block;height:100%;width:64%;background:var(--indigo);border-radius:999px}
+.pv-drawer{position:absolute;top:0;right:0;bottom:0;width:56%;background:#fff;border-left:1px solid var(--line);box-shadow:-14px 0 34px rgba(30,27,75,.14);padding:13px;font-size:11.5px;animation:slideLeft .45s ease}
+.pv-row{display:flex;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed var(--line)}
+.pv-row .r-img{width:26px;height:26px;background:var(--bg);border:1px solid var(--line);border-radius:6px;flex:none}
+.pv-strip{display:flex;gap:8px;margin:14px 12px 0;animation:pop .4s ease}
+.pv-strip .s-card{flex:1;background:#fff;border:1px solid var(--line);border-radius:9px;padding:8px;font-size:10.5px;text-align:center}
+.pv-strip .s-img{height:34px;background:var(--bg);border:1px solid var(--line);border-radius:6px;margin-bottom:5px}
+.pv-stars{color:var(--amber);letter-spacing:2px;font-size:13px}
+.pv-quiz{margin:16px auto 0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:15px;width:78%;font-size:11.5px;animation:pop .4s ease}
+.pv-quiz .q-opt{border:1px solid var(--line);border-radius:8px;padding:7px 10px;margin-top:7px;font-weight:500}
+.pv-quiz .q-opt.on{border-color:var(--indigo);background:var(--indigo-soft);color:var(--indigo-deep)}
+.pv-heart{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:#fff;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;box-shadow:0 4px 12px rgba(30,27,75,.12)}
+.pv-split{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 12px 0;animation:pop .4s ease}
+.pv-split .v{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:10.5px;text-align:center}
+.pv-split .v b{display:block;font-size:11px;margin-bottom:6px}
+.pv-split .bar{height:6px;border-radius:999px;background:var(--indigo-soft);overflow:hidden;margin-top:7px}
+.pv-split .bar i{display:block;height:100%;background:var(--indigo)}
+.pv-input{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:11px;color:var(--ink-3);background:#fff;margin-top:7px}
+.style-minimal .pv-topbar{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.style-bold .pv-topbar{background:linear-gradient(90deg,var(--indigo),#8B5CF6)}
+.style-minimal .pv-banner{background:#fff;border-style:dashed;color:var(--ink-2)}
+.style-bold .pv-banner{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.style-minimal .pv-modal-card{box-shadow:0 10px 30px rgba(30,27,75,.18)}
+.style-bold .pv-modal-card{border-top:4px solid var(--indigo)}
+.style-bold .pv-bottombar{background:var(--ink);color:#fff;border-top:none}
+.style-minimal .pv-toast{border-style:dashed;box-shadow:none}
+.style-bold .pv-toast{border-color:var(--indigo)}
+.style-bold .pv-chip.hot{background:var(--indigo);color:#fff}
+.choose{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px;margin-bottom:26px}
+.choose h2{font-family:'Sora';font-size:17px;font-weight:600;margin-bottom:4px}
+.choose-sub{font-size:13px;color:var(--ink-3);margin-bottom:18px}
+.tpls{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.tpl{position:relative;text-align:left;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:18px;transition:all .15s}
+.tpl:hover{border-color:#C7D2FE}
+.tpl.sel{border-color:var(--indigo);background:linear-gradient(160deg,#fff 60%,var(--indigo-soft))}
+.tpl-tag{position:absolute;top:-9px;left:14px;font-size:9.5px;font-weight:800;letter-spacing:.1em;background:var(--indigo);color:#fff;border-radius:5px;padding:3px 8px}
+.tpl h4{font-family:'Sora';font-size:14.5px;font-weight:600;margin-bottom:6px;padding-right:22px}
+.tpl p{font-size:12.5px;color:var(--ink-2)}
+.tpl .radio{position:absolute;top:14px;right:14px;width:17px;height:17px;border-radius:50%;border:2px solid var(--line)}
+.tpl.sel .radio{border-color:var(--indigo);background:radial-gradient(circle at center,var(--indigo) 45%,#fff 50%)}
+.editor{border:1.5px solid var(--indigo);border-radius:12px;background:linear-gradient(170deg,#fff 70%,var(--indigo-soft));padding:20px;margin-bottom:20px}
+.editor-head{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.editor-head h4{font-family:'Sora';font-size:14.5px;font-weight:600}
+.presets{margin-left:auto;display:flex;gap:8px;align-items:center}
+.presets span{font-size:11.5px;color:var(--ink-3)}
+.chip-btn{font-size:11.5px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;transition:all .15s}
+.chip-btn:hover{border-color:var(--indigo);color:var(--indigo-deep)}
+.fields{display:grid;grid-template-columns:1.5fr .8fr 1fr;gap:12px;margin-bottom:14px}
+.field label{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);margin-bottom:5px}
+.field input,.field select{width:100%;border:1px solid var(--line);border-radius:9px;padding:9px 11px;font-size:13px;background:#fff;color:var(--ink)}
+.field input:focus,.field select:focus{outline:2px solid var(--indigo-soft);border-color:var(--indigo)}
+.msg-check{display:flex;align-items:center;gap:8px;font-size:11.5px;margin-top:6px;min-height:18px}
+.msg-check.ok{color:#047857}
+.msg-check.warn{color:#B45309}
+.msg-check .fix{font-size:11px;font-weight:700;border:1px solid #FCD34D;background:#fff;color:#92400E;border-radius:999px;padding:2px 10px}
+.msg-check .fix:hover{border-color:var(--amber)}
+.looks{display:flex;gap:9px}
+.look{flex:1;border:1.5px solid var(--line);border-radius:9px;background:#fff;padding:7px 6px;font-size:11px;font-weight:600;color:var(--ink-2);display:flex;flex-direction:column;align-items:center;gap:5px;transition:all .15s}
+.look:hover{border-color:#C7D2FE}
+.look.sel{border-color:var(--indigo);color:var(--indigo-deep);background:var(--indigo-soft)}
+.look .sw{width:100%;height:9px;border-radius:4px}
+.sw-standard{background:var(--ink)}
+.sw-minimal{background:#fff;border:1px solid var(--line)}
+.sw-bold{background:linear-gradient(90deg,var(--indigo),#8B5CF6)}
+.place-row{display:grid;grid-template-columns:150px 1fr;gap:14px;margin-bottom:14px;align-items:start}
+.pmap{position:relative;width:150px;height:112px;background:#fff;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.pmap.sm{width:118px;height:88px}
+.pz{position:absolute;border:1.5px dashed transparent;border-radius:5px;background:#F1F1F7;cursor:pointer;transition:all .15s}
+.pz:hover{border-color:#C7D2FE}
+.pz.on{background:var(--indigo);border-color:var(--indigo)}
+.pz.top{left:6px;right:6px;top:6px;height:13px}
+.pz.content{left:26px;right:26px;top:32px;bottom:32px}
+.pmap.sm .pz.content{left:20px;right:20px;top:26px;bottom:26px}
+.pz.bottom{left:6px;right:6px;bottom:6px;height:13px}
+.pz.side{right:6px;top:24px;bottom:24px;width:26px}
+.pmap.sm .pz.side{width:20px;top:20px;bottom:20px}
+.pz.overlay{left:38px;right:38px;top:36px;bottom:36px;box-shadow:0 0 0 200px rgba(30,27,75,.06)}
+.pmap.sm .pz.overlay{left:30px;right:30px;top:28px;bottom:28px}
+.pz.corner{left:6px;bottom:6px;width:40px;height:18px;border-radius:7px}
+.pmap.sm .pz.corner{width:32px;height:14px}
+.place-side .field{margin-bottom:9px}
+.place-cap{font-size:11px;color:var(--ink-3);margin-top:6px;text-align:center}
+.rule-live{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px dashed #C7D2FE;border-radius:10px;padding:12px 14px;font-size:13px}
+.rule-live .rl-label{font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--indigo-deep);white-space:nowrap;padding-top:2px}
+.rule-live .rl-text{font-weight:500}
+.install-row{display:flex;align-items:center;gap:16px}
+.install-note{font-size:12.5px;color:var(--ink-3)}
+.install-note b{color:var(--ink-2)}
+.success{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:40px;text-align:center;max-width:720px;margin:0 auto 26px}
+.success-ico{width:64px;height:64px;border-radius:50%;background:var(--green-soft);border:2px solid var(--green);display:grid;place-items:center;font-size:28px;margin:0 auto 16px;animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.success h1{font-family:'Sora';font-size:23px;font-weight:600;margin-bottom:8px}
+.success-sub{font-size:14px;color:var(--ink-2);margin-bottom:22px}
+.rule-box{text-align:left;background:#FBFBFE;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:22px}
+.rule-box .rb-label{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:700;margin-bottom:7px}
+.rule-box .rb-text{font-size:14.5px;font-weight:500}
+.rule-box .rb-meta{display:flex;gap:14px;margin-top:10px;font-size:11.5px;color:var(--ink-3)}
+.rule-box .rb-meta .live{color:#047857;font-weight:700}
+.next-3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;text-align:left}
+.n3{border:1px solid var(--line);border-radius:11px;padding:13px 14px;font-size:12.5px;color:var(--ink-2);display:flex;flex-direction:column;gap:8px}
+.n3 b{color:var(--ink);font-size:12.5px}
+.n3 p{flex:1}
+.n3 .btn{align-self:flex-start}
+.n3 .pause-line{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink-2);font-size:12px}
+.manage-head{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;display:flex;align-items:center;gap:16px;margin-bottom:20px}
+.manage-head .a-icon{width:46px;height:46px;font-size:22px;border-radius:12px}
+.manage-head h1{font-family:'Sora';font-size:21px;font-weight:600}
+.manage-head .m-sub{font-size:12.5px;color:var(--ink-3)}
+.m-toggle{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.switch{position:relative;width:42px;height:23px;border-radius:999px;background:var(--green);border:none;transition:background .2s;flex:none}
+.switch.off{background:#D6D6E4}
+.switch i{position:absolute;top:2.5px;left:22px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(30,27,75,.25)}
+.switch.off i{left:2.5px}
+.merge-banner{display:flex;align-items:center;gap:12px;background:var(--amber-soft);border:1px solid #FDE68A;border-radius:12px;padding:14px 16px;margin-bottom:20px;font-size:13px;color:#92400E}
+.merge-banner b{font-weight:700}
+.merge-banner .mb-sub{font-size:12px;margin-top:2px}
+.merge-banner .btn{margin-left:auto;flex:none;background:#fff;border-color:#FCD34D;color:#92400E}
+.merge-banner .btn:hover{border-color:var(--amber)}
+.merge-done{display:flex;align-items:center;gap:10px;background:var(--green-soft);border:1px solid #A7F3D0;border-radius:12px;padding:13px 16px;margin-bottom:20px;font-size:13px;color:#047857;animation:pop .4s ease}
+.rules-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:20px}
+.rules-card-head{display:flex;align-items:center;padding:17px 22px;border-bottom:1px solid var(--line)}
+.rules-card-head h2{font-family:'Sora';font-size:15.5px;font-weight:600}
+.rules-card-head span{font-size:12px;color:var(--ink-3);margin-left:10px}
+.rules-card-head .btn{margin-left:auto}
+.rrow{display:flex;align-items:center;gap:14px;padding:15px 22px;border-bottom:1px solid var(--line);font-size:13.5px}
+.rrow:last-child{border-bottom:none}
+.rrow.paused .rr-text{color:var(--ink-3)}
+.rrow .rr-text{font-weight:500}
+.rrow .rr-id{font-family:'JetBrains Mono';font-size:10.5px;color:var(--ink-3);margin-top:2px}
+.rrow .rr-right{margin-left:auto;display:flex;align-items:center;gap:12px;flex:none}
+.live-chip{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:#047857;background:var(--green-soft);border-radius:999px;padding:4px 10px}
+.live-chip i{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.live-chip.paused{color:var(--ink-3);background:#F1F1F7}
+.live-chip.paused i{background:#C9C9DC}
+.rrow.more{color:var(--ink-3);justify-content:center;font-size:12.5px}
+.manage-hint{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px dashed #C7D2FE;border-radius:12px;padding:13px 16px;font-size:12.5px;color:var(--ink-2);max-width:720px;margin-bottom:20px}
+.manage-hint b{color:var(--ink)}
+.arch-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+.arch-head h1{font-family:'Sora';font-size:24px;font-weight:600}
+.arch-badge{font-size:10px;font-weight:800;letter-spacing:.08em;background:linear-gradient(120deg,#818CF8,#C084FC);color:#fff;border-radius:6px;padding:3px 9px}
+.arch-sub{font-size:14px;color:var(--ink-2);margin-bottom:24px;max-width:640px}
+.arch-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+.arch-compose{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+.arch-compose h2{font-family:'Sora';font-size:15.5px;font-weight:600;margin-bottom:12px}
+.arch-ta{width:100%;min-height:96px;border:1.5px solid var(--line);border-radius:12px;padding:14px;font-size:14.5px;resize:vertical;color:var(--ink)}
+.arch-ta:focus{outline:2px solid var(--indigo-soft);border-color:var(--indigo)}
+.arch-ex-label{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);font-weight:700;margin:16px 0 9px}
+.arch-ex{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.arch-chip{font-size:12px;border:1px solid var(--line);background:#FBFBFE;border-radius:999px;padding:6px 13px;color:var(--ink-2);transition:all .15s;text-align:left}
+.arch-chip:hover{border-color:var(--indigo);color:var(--indigo-deep)}
+.arch-side{display:flex;flex-direction:column;gap:16px}
+.arch-status{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.arch-status h3{font-family:'Sora';font-size:14.5px;font-weight:600;margin-bottom:13px}
+.chk{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:13px;color:var(--ink-3)}
+.chk .c-ico{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:11px;flex:none;transition:all .25s}
+.chk.done{color:var(--ink)}
+.chk.done .c-ico{background:var(--green-soft);border-color:var(--green);color:#047857}
+.arch-result{display:none}
+.arch-result.show{display:block;animation:pop .4s ease}
+.arch-app-chip{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;background:var(--indigo-soft);color:var(--indigo-deep);border-radius:999px;padding:5px 13px;margin-bottom:12px}
+.arch-note{font-size:12px;color:var(--ink-3);margin-top:12px}
+.arch-place-row{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.arch-place-row .field{flex:1}
+.spy-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+.spy-input-row{display:flex;gap:10px;margin-bottom:14px}
+.spy-input-row input{flex:1;border:1.5px solid var(--line);border-radius:11px;padding:11px 14px;font-size:14px}
+.spy-input-row input:focus{outline:2px solid var(--indigo-soft);border-color:var(--indigo)}
+.spy-known{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.insight{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}
+.insight:last-child{border-bottom:none}
+.insight .i-ico{width:32px;height:32px;border-radius:9px;background:var(--indigo-soft);display:grid;place-items:center;font-size:15px;flex:none}
+.insight .i-body{flex:1}
+.insight .i-fact{font-weight:600;margin-bottom:2px}
+.insight .i-do{color:var(--ink-2);font-size:12.5px}
+.insight .stage-tag{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.06em;background:var(--indigo-soft);color:var(--indigo-deep);border-radius:5px;padding:2px 8px;margin-left:6px}
+.insight .btn{flex:none;align-self:center}
+.exp-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+.exp-stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.exp-stat b{font-family:'Sora';font-size:22px;display:block}
+.exp-stat span{font-size:12px;color:var(--ink-3)}
+.exp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;padding:20px 22px}
+.exp-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:9px;transition:box-shadow .2s,border-color .2s}
+.exp-card:hover{box-shadow:var(--shadow-lift);border-color:#C7D2FE}
+.exp-card.done{opacity:.55}
+.exp-card-top{display:flex;align-items:center;gap:10px}
+.exp-card .e-name{font-weight:600;font-size:14px}
+.exp-card .e-target{font-size:11.5px;color:var(--ink-3)}
+.exp-mini{display:flex;gap:6px}
+.exp-mini .m-half{flex:1;background:var(--bg);border:1px solid var(--line);border-radius:7px;height:38px;display:flex;align-items:center;justify-content:center;font-size:9.5px;color:var(--ink-3);font-weight:700;overflow:hidden;position:relative}
+.exp-mini .m-half.b{border-color:#C7D2FE;background:var(--indigo-soft);color:var(--indigo-deep)}
+.exp-card .btn{width:100%}
+.exp-editor{grid-column:1/-1;border:1.5px solid var(--indigo);border-radius:12px;background:linear-gradient(170deg,#fff 70%,var(--indigo-soft));padding:18px;animation:pop .3s ease}
+.exp-editor h4{font-family:'Sora';font-size:14.5px;font-weight:600;margin-bottom:12px}
+.exp-editor-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.exp-side{background:#fff;border:1px solid var(--line);border-radius:11px;padding:13px}
+.exp-side.b{border-color:var(--indigo)}
+.exp-side .es-label{font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--ink-3);margin-bottom:9px}
+.exp-side.b .es-label{color:var(--indigo-deep)}
+.exp-side .store-mock{min-height:150px}
+.exp-side input{width:100%;border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:12.5px;margin-top:9px}
+.exp-side input:focus{outline:2px solid var(--indigo-soft);border-color:var(--indigo)}
+.exp-metric{font-size:12px;color:var(--ink-3);text-align:center;margin-bottom:14px}
+.exp-run{background:var(--card);border:1.5px solid var(--indigo);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px;margin-bottom:20px;animation:pop .4s ease}
+.exp-run-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.exp-run h3{font-family:'Sora';font-size:15.5px;font-weight:600}
+.exp-run .e-sub{font-size:12.5px;color:var(--ink-3);margin-bottom:16px}
+.exp-bars{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.exp-bar{border:1px solid var(--line);border-radius:11px;padding:12px;overflow:hidden}
+.exp-bar.winner{border-color:var(--indigo);box-shadow:0 0 0 3px var(--indigo-soft)}
+.exp-bar-head{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;margin-bottom:9px}
+.exp-bar-head .edit-b{margin-left:auto;font-size:11px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px}
+.exp-bar-head .edit-b:hover{border-color:var(--indigo);color:var(--indigo-deep)}
+.exp-bar .store-mock{min-height:130px;margin-bottom:9px}
+.exp-metric-row{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink-2)}
+.exp-metric-row .bar{flex:1;height:7px;background:var(--indigo-soft);border-radius:999px;overflow:hidden}
+.exp-metric-row .bar i{display:block;height:100%;background:var(--indigo)}
+.exp-winner-tag{font-size:10.5px;font-weight:800;letter-spacing:.05em;background:var(--indigo);color:#fff;border-radius:6px;padding:2px 8px}
+.exp-note{font-size:12px;color:var(--ink-3)}
+
+/* ANALYTICS */
+.an-hero{background:var(--card);border:1.5px solid var(--indigo);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;margin-bottom:22px;display:flex;align-items:center;gap:16px;background-image:linear-gradient(120deg,var(--indigo-soft),#fff 60%)}
+.an-hero .a-icon{width:44px;height:44px;font-size:20px;border-radius:12px;flex:none}
+.an-hero h3{font-family:'Sora';font-size:15.5px;font-weight:600;margin-bottom:3px}
+.an-hero p{font-size:13px;color:var(--ink-2)}
+.an-hero .btn{margin-left:auto;flex:none}
+.an-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.an-kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.an-kpi b{font-family:'Sora';font-size:24px;display:block;letter-spacing:-.01em}
+.an-kpi span{font-size:12px;color:var(--ink-3)}
+.an-kpi .trend{font-size:11px;font-weight:700;margin-left:6px}
+.an-kpi .trend.up{color:#047857}
+.an-kpi .trend.down{color:#B45309}
+.an-chart-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;margin-bottom:22px}
+.an-chart-card h2{font-family:'Sora';font-size:15.5px;font-weight:600;margin-bottom:2px}
+.an-chart-sub{font-size:12.5px;color:var(--ink-3);margin-bottom:18px}
+.an-stage-row{display:flex;align-items:center;gap:14px;padding:11px 0;border-bottom:1px dashed var(--line);cursor:pointer;transition:background .15s}
+.an-stage-row:last-child{border-bottom:none}
+.an-stage-row:hover{background:#FAFAFE}
+.an-stage-ico{width:34px;height:34px;border-radius:9px;background:var(--indigo-soft);display:grid;place-items:center;font-size:15px;flex:none}
+.an-stage-name{font-weight:600;font-size:13.5px;width:80px;flex:none}
+.an-stage-bar-wrap{flex:1;height:20px;background:#F1F1F7;border-radius:6px;overflow:hidden;position:relative}
+.an-stage-bar{height:100%;background:linear-gradient(90deg,var(--indigo),#8B5CF6);border-radius:6px;display:flex;align-items:center;transition:width .5s ease}
+.an-stage-num{width:130px;text-align:right;font-size:12px;color:var(--ink-2);flex:none}
+.an-stage-num b{color:var(--ink);font-weight:700}
+.an-apps-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.an-app-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px}
+.an-app-top{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.an-app-top .a-icon{width:30px;height:30px;font-size:14px;border-radius:8px}
+.an-app-top b{font-size:13px}
+.an-app-stats{display:flex;gap:14px;font-size:11.5px;color:var(--ink-2);margin-bottom:9px}
+.an-app-stats b{display:block;font-size:15px;color:var(--ink);font-family:'Sora'}
+.an-sparkline{display:flex;align-items:flex-end;gap:3px;height:26px}
+.an-sparkline i{flex:1;background:var(--indigo-soft);border-radius:2px 2px 0 0}
+.an-insights{display:flex;flex-direction:column;gap:12px;margin-bottom:22px}
+.an-insight{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 18px}
+.an-insight.warn{border-color:#FDE68A;background:var(--amber-soft)}
+.an-insight.good{border-color:#A7F3D0;background:var(--green-soft)}
+.an-insight .ai-ico{font-size:18px;flex:none}
+.an-insight .ai-body{flex:1;font-size:13px}
+.an-insight .ai-body b{display:block;margin-bottom:2px}
+.an-insight .btn{flex:none;align-self:center}
+
+/* CONFLICTS */
+.conflict-banner{display:flex;gap:12px;align-items:flex-start;background:var(--amber-soft);border:1px solid #FDE68A;border-radius:12px;padding:13px 16px;margin-bottom:18px;font-size:13px;color:#92400E}
+.conflict-banner b{font-weight:700}
+.conflict-apps{display:flex;gap:10px;margin-top:9px;flex-wrap:wrap}
+.conflict-chip{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid #FCD34D;border-radius:9px;padding:6px 10px;font-size:12px}
+.conflict-chip select{border:1px solid var(--line);border-radius:6px;font-size:11px;padding:2px 5px;margin-left:4px}
+.conflict-banner .btn{margin-top:10px}
+
+/* SAFETY SCREEN */
+.safety-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.safety-kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.safety-kpi b{font-family:'Sora';font-size:24px;display:block}
+.safety-kpi span{font-size:12px;color:var(--ink-3)}
+.safety-toggle-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 24px;margin-bottom:16px;display:flex;align-items:center;gap:16px}
+.safety-toggle-card.warn-border{border-color:#FCD34D}
+.safety-toggle-card .st-ico{font-size:22px;flex:none}
+.safety-toggle-card h3{font-family:'Sora';font-size:14.5px;font-weight:600;margin-bottom:3px}
+.safety-toggle-card p{font-size:12.5px;color:var(--ink-2)}
+.safety-toggle-card .switch{margin-left:auto;flex:none}
+.safety-list{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.safety-row{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line);font-size:13.5px}
+.safety-row:last-child{border-bottom:none}
+.safety-row .rr-id{font-family:'JetBrains Mono';font-size:10.5px;color:var(--ink-3)}
+.safety-row .rr-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+
+/* ACTIVITY SCREEN */
+.act-filters{display:flex;gap:8px;margin-bottom:18px}
+.act-chip{font-size:12.5px;font-weight:600;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 15px;transition:all .15s}
+.act-chip:hover{border-color:var(--indigo)}
+.act-chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.act-table{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.act-row{display:grid;grid-template-columns:90px 110px 130px 1fr;gap:14px;padding:13px 22px;border-bottom:1px solid var(--line);font-size:12.5px;align-items:center}
+.act-row:last-child{border-bottom:none}
+.act-row.head{background:#FBFBFE;font-weight:700;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3)}
+.act-tag{display:inline-block;font-size:10px;font-weight:700;border-radius:5px;padding:2px 8px}
+.act-tag.rule{background:var(--indigo-soft);color:var(--indigo-deep)}
+.act-tag.system{background:#F1F1F7;color:var(--ink-3)}
+.act-tag.ai{background:linear-gradient(120deg,#818CF8,#C084FC);color:#fff}
+
+/* RULE HISTORY */
+.rr-history{font-size:11px;color:var(--indigo-deep);font-weight:600;background:none;border:none;text-decoration:underline;margin-top:3px;padding:0}
+.history-panel{margin-top:8px;padding:10px 12px;background:#FBFBFE;border:1px dashed var(--line);border-radius:9px;font-size:12px}
+.history-line{display:flex;gap:10px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--line)}
+.history-line:last-child{border-bottom:none}
+.history-line .h-restore{margin-left:auto;font-size:11px;font-weight:600;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px}
+
+/* BENCHMARK */
+.bench-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;margin-bottom:22px}
+.bench-card h2{font-family:'Sora';font-size:15.5px;font-weight:600;margin-bottom:2px}
+.bench-sub{font-size:12px;color:var(--ink-3);margin-bottom:16px}
+.bench-row{display:flex;align-items:center;gap:12px;padding:8px 0}
+.bench-name{width:80px;font-size:12.5px;font-weight:600;flex:none}
+.bench-track{flex:1;height:16px;background:#F1F1F7;border-radius:6px;position:relative}
+.bench-you{position:absolute;top:-3px;bottom:-3px;width:3px;background:var(--indigo);border-radius:2px}
+.bench-avg{position:absolute;top:0;bottom:0;background:var(--indigo-soft);border-radius:6px}
+.bench-legend{display:flex;gap:16px;font-size:11.5px;color:var(--ink-2);margin-top:10px}
+.bench-legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.bench-disclaimer{font-size:11px;color:var(--ink-3);margin-top:10px;font-style:italic}
+
+/* DIGEST MODAL */
+.digest-card{width:min(480px,92vw)}
+.digest-mail{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.digest-head{background:var(--ink);color:#fff;padding:16px 18px}
+.digest-head .d-from{font-size:11px;color:#A7A7CC}
+.digest-head h4{font-family:'Sora';font-size:15px;margin-top:4px}
+.digest-body{padding:16px 18px;font-size:13px;color:var(--ink-2)}
+.digest-item{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.digest-item:last-child{border-bottom:none}
+.digest-item b{color:var(--ink)}
+.digest-cta{display:block;text-align:center;background:var(--indigo);color:#fff;font-weight:700;border-radius:8px;padding:10px;margin-top:14px;font-size:13px}
+
+/* ROLE SWITCH + BANNER */
+.role-switch{border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--card)}
+.role-banner{display:flex;align-items:center;gap:12px;background:var(--amber-soft);border:1px solid #FDE68A;border-radius:12px;padding:11px 16px;margin-bottom:20px;font-size:13px;color:#92400E}
+.role-banner b{font-weight:700}
+.role-banner .btn{margin-left:auto;flex:none;background:#fff;border-color:#FCD34D;color:#92400E}
+
+/* BLOCK TOAST */
+.block-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:10px;font-size:13px;box-shadow:0 12px 30px rgba(30,27,75,.35);z-index:100;opacity:0;transition:all .25s;display:flex;align-items:center;gap:10px}
+.block-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* TEAM SCREEN */
+.team-roles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:22px}
+.role-card{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:14px 16px;cursor:pointer;transition:all .15s}
+.role-card:hover{border-color:#C7D2FE;box-shadow:var(--shadow-lift)}
+.role-card.active{border-color:var(--indigo);background:linear-gradient(160deg,#fff 60%,var(--indigo-soft))}
+.role-card b{font-family:'Sora';font-size:13.5px;display:block;margin-bottom:5px}
+.role-card b::after{content:"";display:inline-block}
+.role-card.active b::after{content:" ✓";color:var(--indigo-deep)}
+.role-card p{font-size:12px;color:var(--ink-2)}
+.invite-row{display:flex;gap:10px;margin-bottom:16px}
+.invite-row input{flex:1;border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-size:13px}
+.invite-row select{border:1px solid var(--line);border-radius:10px;padding:10px 13px;font-size:13px}
+.team-row{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line);font-size:13.5px}
+.team-row:last-child{border-bottom:none}
+.team-avatar{width:34px;height:34px;border-radius:50%;background:var(--indigo-soft);color:var(--indigo-deep);display:grid;place-items:center;font-size:12px;font-weight:700;flex:none}
+.team-name{font-weight:600}
+.team-email{font-size:11.5px;color:var(--ink-3)}
+.role-badge{font-size:10.5px;font-weight:700;letter-spacing:.03em;border-radius:6px;padding:3px 9px;background:var(--indigo-soft);color:var(--indigo-deep)}
+.role-badge.owner{background:var(--ink);color:#fff}
+.team-row .rr-right{margin-left:auto;display:flex;align-items:center;gap:10px}
+
+/* STORE SWITCHER (sidebar) */
+.store-switch{width:100%;display:flex;align-items:center;gap:10px;padding:4px 10px 22px;background:none;border:none;cursor:pointer;text-align:left}
+.store-switch:hover .logo-name{text-decoration:underline}
+.store-switch-current{font-size:10.5px;color:#8585B0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px}
+.store-switch-chev{color:#8585B0;font-size:11px;flex:none}
+
+/* MY STORES SCREEN */
+.stores-toolbar{display:flex;gap:10px;margin-bottom:18px;align-items:center}
+.stores-toolbar input{flex:1;border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-size:13px}
+.stores-toolbar select{border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-size:13px}
+.store-card{display:flex;align-items:center;gap:16px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.store-card:last-child{border-bottom:none}
+.store-card:hover{background:#FAFAFE}
+.store-ico{width:42px;height:42px;border-radius:11px;background:var(--indigo-soft);color:var(--indigo-deep);display:grid;place-items:center;font-family:'Sora';font-weight:700;font-size:15px;flex:none}
+.store-name{font-weight:600;font-size:14px}
+.store-domain{font-size:11.5px;color:var(--ink-3)}
+.store-meta{display:flex;gap:22px;font-size:12px;color:var(--ink-2);margin-left:20px}
+.store-meta div b{display:block;font-size:14.5px;color:var(--ink);font-family:'Sora'}
+.store-plan{font-size:10.5px;font-weight:700;letter-spacing:.04em;border-radius:6px;padding:3px 9px;background:var(--indigo-soft);color:var(--indigo-deep)}
+.store-status{font-size:10.5px;font-weight:700;border-radius:999px;padding:3px 10px}
+.store-status.active{background:var(--green-soft);color:#047857}
+.store-status.trial{background:var(--amber-soft);color:#B45309}
+.health-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px}
+.health-dot.good{background:var(--green)}
+.health-dot.mid{background:var(--amber)}
+.health-dot.low{background:#EF4444}
+.store-card .btn{margin-left:auto;flex:none}
+.you-badge{font-size:10px;font-weight:800;background:var(--ink);color:#fff;border-radius:5px;padding:2px 7px;margin-left:8px}
+
+/* STORE DETAIL (read-only preview for other clients) */
+.detail-tabs{display:flex;gap:6px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.detail-tab{font-size:13px;font-weight:600;color:var(--ink-3);background:none;border:none;padding:9px 4px;border-bottom:2px solid transparent}
+.detail-tab.on{color:var(--ink);border-color:var(--indigo)}
+.detail-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+.detail-kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 17px}
+.detail-kpi b{font-family:'Sora';font-size:21px;display:block}
+.detail-kpi span{font-size:11.5px;color:var(--ink-3)}
+.readonly-banner{display:flex;align-items:center;gap:10px;background:#F1F1F7;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:20px;font-size:12.5px;color:var(--ink-2)}
+
+/* SETTINGS SCREEN */
+.settings-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px;margin-bottom:18px}
+.settings-card h2{font-family:'Sora';font-size:15.5px;font-weight:600;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.settings-sub{font-size:12.5px;color:var(--ink-3);margin-bottom:16px}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.settings-grid .field input,.settings-grid .field select{background:#FBFBFE}
+.profile-row{display:flex;align-items:center;gap:14px}
+.profile-row .avatar{width:44px;height:44px;font-size:15px}
+.profile-name{font-weight:600;font-size:14px}
+.profile-email{font-size:12px;color:var(--ink-3)}
+.owner-badge{margin-left:auto;font-size:10.5px;font-weight:700;background:var(--ink);color:#fff;border-radius:6px;padding:3px 9px}
+.plan-card{border:1.5px solid var(--indigo);border-radius:12px;padding:16px 18px;background:linear-gradient(160deg,#fff 60%,var(--indigo-soft));display:flex;align-items:center;gap:14px}
+.plan-badge{font-size:10.5px;font-weight:800;letter-spacing:.04em;background:var(--indigo);color:#fff;border-radius:6px;padding:3px 10px}
+.plan-card b{font-family:'Sora';font-size:15px;display:block;margin:4px 0 2px}
+.plan-card p{font-size:12px;color:var(--ink-2)}
+.embed-status-box{background:#FBFBFE;border:1px solid var(--line);border-radius:11px;padding:13px 15px;display:flex;align-items:center;gap:12px;margin:10px 0}
+.embed-status-box code{font-family:'JetBrains Mono';font-size:11.5px;color:var(--ink-2)}
+.embed-status-box .live-chip{margin-left:auto}
+.danger-zone{border-color:#FCA5A5!important}
+.danger-zone .btn.danger{border-color:#FCA5A5;color:#B91C1C}
+.danger-zone .btn.danger:hover{background:#FEF2F2;border-color:#EF4444}
+.modal-overlay{position:fixed;inset:0;background:rgba(30,27,75,.45);display:grid;place-items:center;z-index:50}
+.modal-card{background:var(--card);border-radius:16px;box-shadow:0 24px 70px rgba(30,27,75,.35);padding:22px;width:min(560px,92vw);animation:pop .35s ease}
+.modal-card .store-mock{min-height:300px}
+.modal-foot{display:flex;align-items:center;margin-top:14px;font-size:12.5px;color:var(--ink-2)}
+.modal-foot .btn{margin-left:auto}
+.hidden{display:none}
+@media (max-width:1100px){
+  .app{grid-template-columns:1fr}
+  .side{display:none}
+  .rail{grid-template-columns:repeat(3,1fr);gap:14px 0}
+  .rail::before{display:none}
+  .apphero,.tpls,.next-3,.fields,.place-row,.arch-grid,.spy-grid,.exp-stats,.exp-bars{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <aside class="side">
+    <button class="logo store-switch" onclick="openStores()">
+      <div class="logo-mark">N</div>
+      <div style="text-align:left;flex:1;min-width:0">
+        <div class="logo-name">Nordyx</div>
+        <div class="store-switch-current" id="store-switch-current">nordyx-bwffg3kf</div>
+      </div>
+      <span class="store-switch-chev">▾</span>
+    </button>
+    <div class="side-label">Journey</div>
+    <div id="sidenav"></div>
+    <div class="side-label">Build</div>
+    <button class="nav-item" onclick="guardedOpenArchitect()">Architect<span class="badge-ai">AI</span></button>
+    <div class="side-label">Insights</div>
+    <button class="nav-item" onclick="openSpy()">Nordyx Spy</button>
+    <button class="nav-item" onclick="openExperiments()">Experiments</button>
+    <button class="nav-item" onclick="openAnalytics()">Analytics</button>
+    <div class="side-label">System</div>
+    <button class="nav-item" onclick="openSafety()">Safety</button>
+    <button class="nav-item" onclick="openActivity()">Activity</button>
+    <button class="nav-item" onclick="openTeam()">Team<span class="n" id="team-count-nav"></span></button>
+    <button class="nav-item" onclick="openSettings()">Settings</button>
+    <div class="side-foot"><strong>Good to know</strong>Everything here is in plain words. Add an app — Nordyx takes care of the rest.</div>
+  </aside>
+
+  <main class="main">
+
+    <div class="topbar">
+      <span class="crumb" id="crumb">Overview</span>
+      <div class="search">⌕&nbsp; Search rules and apps…</div>
+      <button class="btn btn-sm" onclick="shareLink(this)" title="Copy a link to this screen">🔗 Share</button>
+      <button class="btn btn-sm" onclick="openDigest()" title="Preview your weekly email">✉️ Weekly digest</button>
+      <select class="role-switch" id="role-switch" onchange="setViewRole(this.value)" title="Preview the dashboard as a team member">
+        <option value="owner">Viewing as: Owner (you)</option>
+        <option value="manager">Viewing as: Manager</option>
+        <option value="editor">Viewing as: Editor</option>
+        <option value="viewer">Viewing as: Viewer</option>
+      </select>
+      <div class="avatar">YB</div>
+    </div>
+
+    <div class="role-banner hidden" id="role-banner"></div>
+
+    <!-- SCREEN 1 · OVERVIEW -->
+    <section id="screen-overview">
+      <div class="health">
+        <h1>Good morning, Yuval</h1>
+        <div class="health-status"><span class="pulse"></span>Store connected · all systems normal</div>
+        <div class="top-actions">
+          <button class="btn btn-primary" id="new-rule-btn" onclick="guardedOpenArchitect()">+ New rule</button>
+        </div>
+        <div class="health-sub" id="healthsub"></div>
+      </div>
+
+      <div class="journey">
+        <div class="rail-head">
+          <h2>Your customer journey</h2>
+          <span>from first visit to repeat purchase — click a stage to see what's inside</span>
+          <div class="legend">
+            <span><i style="background:var(--green)"></i>Covered</span>
+            <span><i style="background:var(--amber)"></i>Partial</span>
+            <span><i style="border:1.5px dashed #C9C9DC;background:#fff"></i>Exposed</span>
+          </div>
+        </div>
+        <div class="rail" id="rail"></div>
+        <div class="panel" id="panel"></div>
+      </div>
+
+      <div class="footnote">Every change is reversible — anything can be paused with one switch, anytime.</div>
+    </section>
+
+    <!-- SCREEN 2 · APP PAGE -->
+    <section id="screen-app" class="hidden">
+      <button class="back" onclick="goOverview()">← Back to your journey</button>
+      <div><span class="stage-strip" id="app-strip"></span></div>
+
+      <div class="addrule-strip hidden" id="addrule-strip">
+        <div class="a-icon" id="ar-icon"></div>
+        <span id="ar-text"></span>
+      </div>
+
+      <div class="apphero" id="apphero">
+        <div class="apphero-info">
+          <div class="apphero-top">
+            <div class="a-icon" id="app-icon"></div>
+            <div>
+              <h1 id="app-title"></h1>
+              <div style="font-size:12.5px;color:var(--ink-3)" id="app-sub"></div>
+            </div>
+          </div>
+          <div class="apphero-what" id="app-what"></div>
+          <div class="bullets" id="app-bullets"></div>
+        </div>
+
+        <div class="preview">
+          <div class="preview-label">Live preview — how shoppers will see it</div>
+          <div class="store-mock">
+            <div class="store-bar"><i></i><i></i><i></i></div>
+            <div class="store-stage" id="pv-stage"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="choose">
+        <h2 id="choose-title">How should it start?</h2>
+        <div class="choose-sub">Pick a starting point in plain words — or shape it yourself. Nothing is final; every detail stays editable.</div>
+        <div class="tpls" id="tpls"></div>
+
+        <div class="editor hidden" id="editor">
+          <div class="editor-head">
+            <h4>✎ Shape it yourself</h4>
+            <div class="presets">
+              <span>Fill from:</span>
+              <button class="chip-btn" onclick="applyPreset(0)">Recommended</button>
+              <button class="chip-btn" onclick="applyPreset(1)">Minimal</button>
+            </div>
+          </div>
+
+          <div class="fields">
+            <div class="field">
+              <label>Message shoppers see</label>
+              <input id="f-msg" oninput="onEdit()">
+              <div class="msg-check" id="msg-check"></div>
+            </div>
+            <div class="field"><label>Value / offer</label><input id="f-val" oninput="onEdit()"></div>
+            <div class="field"><label>How often</label><select id="f-freq" onchange="onEdit()">
+              <option value="once per session per visitor">Once per session</option>
+              <option value="once per visitor">Once per visitor, ever</option>
+              <option value="on every visit">Every visit</option>
+            </select></div>
+          </div>
+
+          <div class="place-row">
+            <div>
+              <div class="pmap" id="pmap"></div>
+              <div class="place-cap">Tap where it should appear</div>
+            </div>
+            <div class="place-side">
+              <div class="field"><label>Where it appears</label><select id="f-place" onchange="onEdit()"></select></div>
+              <div class="field"><label>The look</label><div class="looks" id="looks"></div></div>
+            </div>
+          </div>
+
+          <div class="rule-live">
+            <span class="rl-label">YOUR RULE, IN PLAIN WORDS</span>
+            <span class="rl-text" id="rule-live"></span>
+          </div>
+        </div>
+
+        <div class="install-row">
+          <button class="btn btn-primary btn-lg" id="install-btn" onclick="install()">Add to my store →</button>
+          <div class="install-note">Live in seconds · <b>no code, nothing to break</b> · turn off anytime with one switch</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3 · SUCCESS -->
+    <section id="screen-success" class="hidden">
+      <div class="success">
+        <div class="success-ico">✓</div>
+        <h1 id="ok-title"></h1>
+        <div class="success-sub" id="ok-sub"></div>
+        <div class="rule-box">
+          <div class="rb-label">Your new rule</div>
+          <div class="rb-text" id="ok-rule"></div>
+          <div class="rb-meta"><span class="live" id="ok-live">● LIVE</span><span id="ok-id"></span><span>Created just now · by you</span></div>
+        </div>
+        <div class="next-3">
+          <div class="n3">
+            <b>👀 See it live</b>
+            <p>It's already running on your storefront.</p>
+            <button class="btn btn-sm" onclick="showLivePreview()">Show me →</button>
+          </div>
+          <div class="n3">
+            <b>🎛 Make it yours</b>
+            <p>The text, the offer, the timing — change anything. No rush.</p>
+            <button class="btn btn-sm" onclick="editCreatedRule()">Edit this rule</button>
+          </div>
+          <div class="n3">
+            <b>😴 Not now?</b>
+            <p>One switch pauses it. Nothing here is ever permanent.</p>
+            <div class="pause-line">
+              <button class="switch" id="ok-pause-sw" onclick="pauseCreatedRule(this)"><i></i></button>
+              <span id="ok-pause-label">Running</span>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;gap:12px;justify-content:center">
+          <button class="btn" onclick="goOverview()">Back to your journey</button>
+          <button class="btn btn-primary" id="ok-manage-btn">See it in the app →</button>
+        </div>
+      </div>
+      <div class="footnote" id="ok-foot"></div>
+    </section>
+
+    <!-- SCREEN 4 · MANAGE -->
+    <section id="screen-manage" class="hidden">
+      <button class="back" onclick="goOverview()">← Back to your journey</button>
+      <div><span class="stage-strip" id="m-strip"></span></div>
+
+      <div class="manage-head">
+        <div class="a-icon" id="m-icon"></div>
+        <div>
+          <h1 id="m-title"></h1>
+          <div class="m-sub" id="m-sub"></div>
+        </div>
+        <div class="m-toggle">
+          App is on
+          <button class="switch" onclick="this.classList.toggle('off')"><i></i></button>
+        </div>
+      </div>
+
+      <div id="m-merge"></div>
+
+      <div class="rules-card">
+        <div class="rules-card-head">
+          <h2>Its rules — in plain words</h2>
+          <span id="m-count"></span>
+          <button class="btn btn-sm" id="m-add">+ Add another rule</button>
+        </div>
+        <div id="m-rules"></div>
+      </div>
+
+      <div class="manage-hint">
+        <span style="font-size:16px;line-height:1">💡</span>
+        <span><b>This is all a rule is</b> — the sentence you see on each line. The app follows it, word for word.
+        Switch any rule off and it stops instantly; switch it back and it resumes. Nothing to configure, nothing to break.</span>
+      </div>
+    </section>
+
+    <!-- SCREEN 5 · ARCHITECT -->
+    <section id="screen-architect" class="hidden">
+      <button class="back" onclick="goOverview()">← Back to your journey</button>
+      <div class="arch-head"><h1>Architect</h1><span class="arch-badge">AI</span></div>
+      <div class="arch-sub">Say what you want in plain words — Nordyx writes the rule, picks the right app, and checks it's safe for your store. <b>Nothing goes live until you approve it.</b></div>
+
+      <div class="arch-grid">
+        <div class="arch-compose">
+          <h2>What would you like to happen on your store?</h2>
+          <textarea class="arch-ta" id="arch-ta" placeholder="For example: show a free shipping banner on the cart page when the total is under $50, once per session"></textarea>
+          <div class="arch-ex-label">Or start from one of these</div>
+          <div class="arch-ex">
+            <button class="arch-chip" onclick="archExample(this)">Show a free shipping banner on the cart page when the total is under $50</button>
+            <button class="arch-chip" onclick="archExample(this)">Show a 24-hour countdown near the Add to Cart button on product pages</button>
+            <button class="arch-chip" onclick="archExample(this)">Show a 10% off exit popup on the cart, once per session per visitor</button>
+            <button class="arch-chip" onclick="archExample(this)">Show a back-in-stock email form when a product is out of stock</button>
+            <button class="arch-chip" onclick="archExample(this)">Show “only 4 left” on product pages when stock drops below 5</button>
+          </div>
+          <button class="btn btn-primary btn-lg" onclick="archCreate()">Build my rule →</button>
+        </div>
+
+        <div class="arch-side">
+          <div class="arch-status">
+            <h3>What happens when you click</h3>
+            <div class="chk" id="chk1"><span class="c-ico">✓</span>Rule written in plain words</div>
+            <div class="chk" id="chk2"><span class="c-ico">✓</span>Matched to the right app & spot on the page</div>
+            <div class="chk" id="chk3"><span class="c-ico">✓</span>Wording check — spelling & language</div>
+            <div class="chk" id="chk4"><span class="c-ico">✓</span>Store-safe check — nothing can break</div>
+            <div class="chk" id="chk5"><span class="c-ico">✓</span>Waiting for your approval</div>
+          </div>
+
+          <div class="arch-status arch-result" id="arch-result">
+            <h3>Your rule is ready</h3>
+            <div class="arch-app-chip" id="arch-app-chip"></div>
+
+            <div class="field" style="margin-bottom:4px">
+              <label>Shoppers will see</label>
+              <input id="arch-msg" oninput="archRefresh()">
+              <div class="msg-check" id="arch-msg-check"></div>
+            </div>
+
+            <div class="arch-place-row">
+              <div>
+                <div class="pmap sm" id="arch-pmap"></div>
+                <div class="place-cap">Tap to move it</div>
+              </div>
+              <div class="field">
+                <label>Where it appears · default chosen for you</label>
+                <select id="arch-place" onchange="archRefresh()"></select>
+              </div>
+            </div>
+
+            <div class="rule-live" style="margin-bottom:14px">
+              <span class="rl-label">IN PLAIN WORDS</span>
+              <span class="rl-text" id="arch-rule-text"></span>
+            </div>
+            <div style="display:flex;gap:10px">
+              <button class="btn btn-primary" onclick="archDeploy()">Approve & go live →</button>
+              <button class="btn">Save for later</button>
+            </div>
+            <div class="arch-note">Goes live in seconds. One switch turns it off — nothing is permanent.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 6 · NORDYX SPY -->
+    <section id="screen-spy" class="hidden">
+      <button class="back" onclick="goOverview()">← Back to your journey</button>
+      <div class="arch-head"><h1>Nordyx Spy</h1><span class="arch-badge">FIELD INTELLIGENCE</span></div>
+      <div class="arch-sub">Point it at a competitor's store. In a few minutes you'll have a plain-words briefing — what they sell, what they push, what their customers say — <b>and what you can do about it, right from your journey.</b></div>
+
+      <div class="spy-grid">
+        <div class="arch-compose">
+          <h2>Who should we look at?</h2>
+          <div class="spy-input-row">
+            <input id="spy-url" placeholder="https://competitor-store.com">
+            <button class="btn btn-primary" onclick="spyRun()">Read their store →</button>
+          </div>
+          <div class="arch-ex-label">Or try a known target</div>
+          <div class="spy-known">
+            <button class="arch-chip" onclick="spyPick('allbirds.com')">allbirds.com</button>
+            <button class="arch-chip" onclick="spyPick('gymshark.com')">gymshark.com</button>
+            <button class="arch-chip" onclick="spyPick('bulletproof.com')">bulletproof.com</button>
+          </div>
+          <div class="arch-note" style="margin-top:16px">Read-only. They'll never know — and nothing on your store changes.</div>
+        </div>
+
+        <div class="arch-side">
+          <div class="arch-status">
+            <h3>What the briefing covers</h3>
+            <div class="chk" id="spy1"><span class="c-ico">✓</span>Their storefront — pages, offers, pricing moves</div>
+            <div class="chk" id="spy2"><span class="c-ico">✓</span>Their traffic — what brings shoppers in</div>
+            <div class="chk" id="spy3"><span class="c-ico">✓</span>Their customers' voice — reviews & forums</div>
+            <div class="chk" id="spy4"><span class="c-ico">✓</span>Turned into steps you can take, in your journey</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="arch-status arch-result" id="spy-result" style="margin-top:22px">
+        <h3 id="spy-result-title">Briefing</h3>
+        <div id="spy-insights"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 7 · EXPERIMENTS -->
+    <section id="screen-exp" class="hidden">
+      <button class="back" onclick="goOverview()">← Back to your journey</button>
+      <div class="arch-head"><h1>Experiments</h1><span class="arch-badge">OPTIMIZE</span></div>
+      <div class="arch-sub">Not sure which text, price or timing works best? Let real shoppers decide. Half see version A, half see B — <b>and nothing becomes permanent until you approve the winner.</b></div>
+
+      <div class="exp-stats">
+        <div class="exp-stat"><b id="exp-running">0</b><span>Running now</span></div>
+        <div class="exp-stat"><b>0</b><span>Winners deployed</span></div>
+        <div class="exp-stat"><b>6</b><span>Ready-made tests below</span></div>
+      </div>
+
+      <div id="exp-run-wrap"></div>
+
+      <div class="rules-card">
+        <div class="rules-card-head">
+          <h2>Tests you can start right now</h2>
+          <span>tap one to preview it, then start</span>
+        </div>
+        <div class="exp-grid" id="exp-tpls"></div>
+      </div>
+
+      <div class="manage-hint">
+        <span style="font-size:16px;line-height:1">💡</span>
+        <span><b>Nothing to worry about:</b> an experiment never breaks anything. Shoppers just see one of two versions of something you already run. Stop it anytime with one click — your store goes back to exactly how it was.</span>
+      </div>
+    </section>
+
+    <!-- SCREEN 8 · ANALYTICS -->
+    <section id="screen-analytics" class="hidden">
+      <button class="back" onclick="goOverview()">← Back to your journey</button>
+      <div class="arch-head"><h1>Analytics</h1></div>
+      <div class="arch-sub">How your journey is actually performing — and where to focus next. <b>Numbers exist to point you at one decision, not to overwhelm you.</b></div>
+
+      <div class="an-hero">
+        <div class="a-icon">🎯</div>
+        <div>
+          <h3 id="an-hero-title">Your biggest opportunity right now</h3>
+          <p id="an-hero-body"></p>
+        </div>
+        <button class="btn btn-primary" id="an-hero-btn">Act on it →</button>
+      </div>
+
+      <div class="an-kpis">
+        <div class="an-kpi"><b>3,140<span class="trend up">↑ 12%</span></b><span>Storefront visits (7d)</span></div>
+        <div class="an-kpi"><b>212<span class="trend up">↑ 4%</span></b><span>Rule impressions (24h)</span></div>
+        <div class="an-kpi"><b>6.4%</b><span>Average click-through</span></div>
+        <div class="an-kpi"><b>$1,860<span class="trend up">↑ 9%</span></b><span>Revenue touched by Nordyx</span></div>
+      </div>
+
+      <div class="an-chart-card">
+        <h2>Performance by journey stage</h2>
+        <div class="an-chart-sub">How much attention each stage is getting from shoppers — click a stage to open it</div>
+        <div id="an-stage-rows"></div>
+      </div>
+
+      <div class="bench-card">
+        <h2>How you compare</h2>
+        <div class="bench-sub">Stage coverage against similar Shopify stores at a comparable size</div>
+        <div id="bench-rows"></div>
+        <div class="bench-legend"><span><i style="background:var(--indigo-soft)"></i>Typical range</span><span><i style="background:var(--indigo)"></i>You</span></div>
+        <div class="bench-disclaimer">Based on patterns from similar stores' public setups — not a comparison to your own historical data.</div>
+      </div>
+
+      <div class="an-chart-card">
+        <h2>Your live apps, ranked</h2>
+        <div class="an-chart-sub">Impressions and clicks in the last 7 days</div>
+        <div class="an-apps-grid" id="an-apps-grid"></div>
+      </div>
+
+      <div class="an-insights" id="an-insights"></div>
+    </section>
+
+    <!-- SCREEN 9 · SAFETY -->
+    <section id="screen-safety" class="hidden">
+      <button class="back" onclick="goOverview()">← Back to your journey</button>
+      <div class="arch-head"><h1>Safety</h1></div>
+      <div class="arch-sub">Keep your storefront in control. Pause anything, anytime — and set a limit on how much a shopper can be shown at once.</div>
+
+      <div class="safety-kpis">
+        <div class="safety-kpi"><b id="sf-active">0</b><span>Active rules</span></div>
+        <div class="safety-kpi"><b id="sf-paused">0</b><span>Paused by you</span></div>
+        <div class="safety-kpi"><b id="sf-conflicts">0</b><span>Possible collisions</span></div>
+      </div>
+
+      <div class="safety-toggle-card">
+        <span class="st-ico">⏸</span>
+        <div><h3>Pause everything</h3><p>Instantly stop every Nordyx rule on your store without uninstalling anything.</p></div>
+        <button class="switch" id="sf-pauseall" onclick="toggleGlobalPause(this)"><i></i></button>
+      </div>
+
+      <div class="safety-toggle-card warn-border">
+        <span class="st-ico">🛡️</span>
+        <div><h3>One interruption at a time</h3><p>If two rules would pop up together (an exit offer and a countdown, say), Nordyx shows only the higher-priority one — never both.</p></div>
+        <button class="switch off" id="sf-budget" onclick="toggleBudget(this)"><i></i></button>
+      </div>
+
+      <div class="safety-list" id="safety-list"></div>
+    </section>
+
+    <!-- SCREEN 10 · ACTIVITY -->
+    <section id="screen-activity" class="hidden">
+      <button class="back" onclick="goOverview()">← Back to your journey</button>
+      <div class="arch-head"><h1>Activity</h1></div>
+      <div class="arch-sub">Every change made on your store — by you, or by Nordyx.</div>
+
+      <div class="act-filters" id="act-filters"></div>
+      <div class="act-table" id="act-table"></div>
+    </section>
+
+    <!-- SCREEN 11 · TEAM -->
+    <section id="screen-team" class="hidden">
+      <button class="back" onclick="goOverview()">← Back to your journey</button>
+      <div class="arch-head"><h1>Team</h1></div>
+      <div class="arch-sub">This is <b>your store's</b> team — the employees or contractors who help you run it. Not Nordyx's team, not an agency's. Everyone works on this one store; permissions decide what each person can touch. Tap a role below to preview exactly what it sees.</div>
+
+      <div class="team-roles">
+        <div class="role-card" id="rc-owner" onclick="pickRoleCard('owner')"><b>Owner (you)</b><p>Everything — including Safety and Team.</p></div>
+        <div class="role-card" id="rc-manager" onclick="pickRoleCard('manager')"><b>Manager</b><p>Can build and edit rules, view Analytics. Can't touch Safety or Team.</p></div>
+        <div class="role-card" id="rc-editor" onclick="pickRoleCard('editor')"><b>Editor</b><p>Can create and edit rules in Architect only. No Safety, no Team, no new-app installs.</p></div>
+        <div class="role-card" id="rc-viewer" onclick="pickRoleCard('viewer')"><b>Viewer</b><p>Read-only. Sees everything, changes nothing.</p></div>
+      </div>
+
+      <div class="rules-card">
+        <div class="rules-card-head"><h2>Invite someone</h2></div>
+        <div style="padding:18px 22px">
+          <div class="invite-row">
+            <input id="team-email" placeholder="teammate@company.com">
+            <select id="team-role"><option value="manager">Manager</option><option value="editor">Editor</option><option value="viewer">Viewer</option></select>
+            <button class="btn btn-primary" onclick="inviteTeamMember()">Send invite</button>
+          </div>
+          <div style="font-size:12px;color:var(--ink-3)">They'll get an email to join — no Shopify login needed on their end.</div>
+        </div>
+      </div>
+
+      <div class="rules-card">
+        <div class="rules-card-head"><h2>People with access</h2><span id="team-count"></span></div>
+        <div id="team-list"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 12 · MY STORES -->
+    <section id="screen-stores" class="hidden">
+      <button class="back" onclick="goOverview()">← Back to your journey</button>
+      <div class="arch-head"><h1>My Stores</h1></div>
+      <div class="arch-sub">Every store you manage, in one place. Open any of them to see its full journey dashboard.</div>
+
+      <div class="stores-toolbar">
+        <input id="stores-search" placeholder="Search by store name or domain…" oninput="renderStores()">
+        <select id="stores-filter-status" onchange="renderStores()">
+          <option value="">All statuses</option>
+          <option value="Active">Active</option>
+          <option value="Trial">Trial</option>
+        </select>
+        <button class="btn btn-primary" onclick="addStoreMock()">+ Add a store</button>
+      </div>
+
+      <div class="rules-card" id="stores-list"></div>
+    </section>
+
+    <!-- SCREEN 13 · STORE DETAIL (read-only preview, other clients) -->
+    <section id="screen-store-detail" class="hidden">
+      <button class="back" onclick="openStores()">← Back to My Stores</button>
+      <div class="arch-head"><h1 id="sd-name"></h1></div>
+      <div class="arch-sub" id="sd-sub"></div>
+
+      <div class="readonly-banner">👁 <span>This is a read-only summary of this client's store. To make changes, they manage it themselves — or you can request access from their Team screen.</span></div>
+
+      <div class="detail-tabs">
+        <button class="detail-tab on">Overview</button>
+        <button class="detail-tab">Apps</button>
+        <button class="detail-tab">Rules</button>
+        <button class="detail-tab">Analytics</button>
+        <button class="detail-tab">Notes</button>
+      </div>
+
+      <div class="detail-kpis" id="sd-kpis"></div>
+
+      <div class="an-chart-card">
+        <h2>Journey coverage</h2>
+        <div class="an-chart-sub">Which stages this store has covered</div>
+        <div id="sd-stage-rows"></div>
+      </div>
+
+      <div class="rules-card">
+        <div class="rules-card-head"><h2>Recent events</h2></div>
+        <div id="sd-events"></div>
+      </div>
+    </section>
+
+    <!-- SCREEN 14 · SETTINGS -->
+    <section id="screen-settings" class="hidden">
+      <button class="back" onclick="goOverview()">← Back to your journey</button>
+      <div class="arch-head"><h1>Settings</h1></div>
+      <div class="arch-sub">Your profile, store, billing, and Shopify integration.</div>
+
+      <div class="settings-card">
+        <h2>🌐 Organization</h2>
+        <div class="settings-grid">
+          <div class="field"><label>Organization name</label><input value="nordyx"></div>
+          <div class="field"><label>Shopify domain</label><input value="nordyx-bwffg3kf.myshopify.com" disabled></div>
+          <div class="field"><label>Currency</label><input value="USD" disabled></div>
+          <div class="field"><label>Timezone</label><input value="America/New_York" disabled></div>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <h2>👤 Your profile</h2>
+        <div class="profile-row">
+          <div class="avatar">YB</div>
+          <div><div class="profile-name">Yuval Bloomberg</div><div class="profile-email">yuval@automatestreams.ai</div></div>
+          <span class="owner-badge">Owner</span>
+        </div>
+        <div class="settings-sub" style="margin-top:12px">Manage who else has access on the <a href="#" onclick="openTeam();return false;" style="color:var(--indigo-deep);font-weight:600">Team</a> screen.</div>
+      </div>
+
+      <div class="settings-card">
+        <h2>💳 Billing</h2>
+        <div class="plan-card">
+          <div>
+            <span class="plan-badge">PRO</span>
+            <b>Active · every feature unlocked</b>
+            <p>Single plan, no tiers. You were upgraded automatically when you connected your store.</p>
+          </div>
+          <div style="margin-left:auto;display:flex;gap:8px">
+            <button class="btn btn-sm">Update payment</button>
+            <button class="btn btn-sm">Invoices</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <h2>🔗 Shopify connection</h2>
+        <div class="settings-sub">Nordyx stays authenticated with Shopify automatically. Reconnect only if something looks off.</div>
+        <div class="embed-status-box">
+          <span>✅</span>
+          <div><b>nordyx-bwffg3kf.myshopify.com</b><div style="font-size:11.5px;color:var(--ink-3)">Token refreshes itself — nothing for you to do</div></div>
+          <span class="live-chip">Connected</span>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-sm" onclick="showToast('🔄 Reconnected — you\'re all set.')">Reconnect Shopify</button>
+          <button class="btn btn-sm">Open in Shopify Admin</button>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <h2>🚀 Storefront embed</h2>
+        <div class="settings-sub">One-click install, already live on your theme. No code was touched.</div>
+        <div class="embed-status-box">
+          <code>https://nordyx-be.onrender.com/embed.js</code>
+          <span class="live-chip">Active</span>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-sm" onclick="showToast('✓ Re-installed on your theme.')">Re-install</button>
+          <button class="btn btn-sm" onclick="showToast('👀 Opening your cart page…')">Test on cart</button>
+        </div>
+      </div>
+
+      <div class="settings-card">
+        <h2 style="justify-content:space-between">🔒 Shopify webhooks <span style="font-size:11px;font-weight:600;color:var(--ink-3)">Verified · HMAC SHA-256</span></h2>
+        <div class="settings-sub">These keep Nordyx in sync with Shopify automatically — nothing here needs your attention.</div>
+        <div id="webhook-table"></div>
+      </div>
+
+      <div class="settings-card danger-zone">
+        <h2>⚠️ Uninstall Nordyx</h2>
+        <div class="settings-sub">Removes the embed from your theme and pauses all rules. Your data is kept for 48 hours in case you change your mind.</div>
+        <button class="btn danger" onclick="showToast('Uninstall needs a typed confirmation — kept off in this preview.')">Uninstall Nordyx</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div class="block-toast" id="block-toast"></div>
+
+<!-- DIGEST MODAL -->
+<div class="modal-overlay hidden" id="digest-modal" onclick="if(event.target===this)closeDigest()">
+  <div class="modal-card digest-card">
+    <div class="digest-mail">
+      <div class="digest-head">
+        <div class="d-from">From: Nordyx · Weekly summary</div>
+        <h4>Your store this week</h4>
+      </div>
+      <div class="digest-body" id="digest-body"></div>
+    </div>
+    <div class="modal-foot">This is a preview of what lands in your inbox every Monday.<button class="btn btn-sm" onclick="closeDigest()">Close</button></div>
+  </div>
+</div>
+
+<!-- LIVE PREVIEW MODAL -->
+<div class="modal-overlay hidden" id="live-modal" onclick="if(event.target===this)closeLivePreview()">
+  <div class="modal-card">
+    <div class="preview-label">Your storefront — right now</div>
+    <div class="store-mock">
+      <div class="store-bar"><i></i><i></i><i></i></div>
+      <div class="store-stage" id="live-pv"></div>
+    </div>
+    <div class="modal-foot">
+      This is exactly what shoppers see. Nothing else on your store changed.
+      <button class="btn btn-sm" onclick="closeLivePreview()">Close</button>
+    </div>
+  </div>
+</div>
+<script>
+/* ============ DATA ============ */
+function R(text,f){return{text,live:true,id:"RUL_"+Math.random().toString(16).slice(2,10),f:f||null}}
+
+const STAGES = {
+  surface:{
+    name:"Surface", icon:"📣", q:"Can they see the offer?",
+    desc:"A shopper just landed. These apps make sure your promotions, stock and offers are impossible to miss.",
+    apps:[
+      {id:"smart_banner", icon:"📣", name:"Smart Banner", on:true, rules:[R("Show “You are only $15 away from a mystery gift!” at the top of the homepage, on every visit.")], desc:"A promo banner you can place anywhere — top of page, above the cart, below a product title."},
+      {id:"announce", icon:"🔔", name:"Announcement Bar", on:false, rules:[], desc:"A sticky bar for store-wide messages: free shipping, sales, holiday notices."},
+      {id:"stock", icon:"🔥", name:"Stock Counter", on:false, rules:[], desc:"Shows real inventory urgency — “only 4 left” — based on your actual stock."},
+      {id:"behave", icon:"👀", name:"Behavioral Indicator", on:false, rules:[], desc:"Live cues like “12 people are viewing this” to make the store feel busy."}
+    ]
+  },
+  guide:{
+    name:"Guide", icon:"🧭", q:"Will they find the right product?",
+    desc:"The shopper is interested but undecided. These apps point them to the right product — like a good salesperson would.",
+    reco:{app:"recs", title:"Start here: Recommend related products", time:"3 min", why:"Undecided shoppers leave. Recommendations keep them browsing — and lift order value."},
+    apps:[
+      {id:"recs", icon:"✨", name:"Recommendation Engine", on:false, rules:[], desc:"“Customers also bought”, “similar products”, trending — computed from your real orders."},
+      {id:"quiz", icon:"❓", name:"Quiz / Guided Selling", on:false, rules:[], desc:"A short question flow that matches each shopper to the right product."}
+    ]
+  },
+  convert:{
+    name:"Convert", icon:"🛒", q:"Will they buy?",
+    desc:"The shopper is ready. These apps close the sale and grow the order — this is your strongest stage today.",
+    apps:[
+      {id:"fsb", icon:"🚚", name:"Free Shipping Progress Bar", on:true, warn:true,
+        rules:Array.from({length:22},()=>R("Show a free-shipping progress bar on the cart page when the total is under $50.")),
+        desc:"“You're $12 away from free shipping” — live progress toward your threshold."},
+      {id:"timer", icon:"⏳", name:"Countdown Timer", on:true,
+        rules:[R("Show “Flash Sale ends in” (24 hours) on product pages, on every visit."),R("Show “Act fast! Free shipping expires in” (15 minutes) on product pages, once per session per visitor.")],
+        desc:"Flash-sale and offer timers next to the Add to Cart button."},
+      {id:"drawer", icon:"🛒", name:"Cart Drawer", on:false, rules:[], desc:"A slide-out cart with live totals, shipping progress and a built-in upsell strip."},
+      {id:"bundles", icon:"🎁", name:"Product Bundles", on:false, rules:[], desc:"“Buy these together for $135” — fixed bundles and quantity discounts."},
+      {id:"fbt", icon:"🤝", name:"Frequently Bought Together", on:false, rules:[], desc:"Complementary products as a one-click add-on list on product pages."},
+      {id:"upsell", icon:"➕", name:"Product Upsell Widget", on:false, rules:[], desc:"Suggests one smart add-on at the exact moment of adding to cart."},
+      {id:"satc", icon:"📌", name:"Sticky Add-To-Cart", on:false, rules:[], desc:"A buy button that follows the shopper as they scroll the product page."},
+      {id:"opts", icon:"🖊", name:"Product Options", on:false, rules:[], desc:"Engraving, gift messages, custom inputs — added straight to the product page."}
+    ]
+  },
+  optimize:{
+    name:"Optimize", icon:"🧪", q:"Is it getting better?",
+    desc:"You have traffic and sales. Now test what works better — every app above can be A/B tested, no developer needed.",
+    apps:[
+      {id:"exp", icon:"🧪", name:"Experiment Engine", on:false, rules:[], desc:"A/B test any banner, timer or offer. The winner deploys itself in one click."}
+    ]
+  },
+  trust:{
+    name:"Trust", icon:"⭐", q:"Do they feel confident?",
+    desc:"The shopper hesitates at the last moment. These apps reinforce confidence right before checkout.",
+    reco:{app:"social", title:"Start here: Show recent purchases", time:"2 min", why:"Hesitation right before checkout is where sales die quietly. Social proof closes that gap."},
+    apps:[
+      {id:"reviews", icon:"⭐", name:"Review Hub", on:false, rules:[], desc:"Displays the reviews you already have — Judge.me, Yotpo, Stamped — beautifully, on every product page."},
+      {id:"social", icon:"👥", name:"Social Proof", on:false, rules:[], desc:"“Ordered 3 times in the last hour” — real trust signals from your store's activity."}
+    ]
+  },
+  retain:{
+    name:"Retain", icon:"💜", q:"Will they come back?",
+    desc:"The visit is ending — with or without a purchase. These apps turn one-time visitors into returning customers.",
+    reco:{app:"exit", title:"Start here: Catch shoppers before they leave", time:"60 seconds", why:"Convert is covered, so lost visitors are now your biggest leak. An exit offer recovers a share of them — with zero ongoing effort."},
+    apps:[
+      {id:"exit", icon:"🚪", name:"Exit Intent Modal", on:false, rules:[], desc:"A last-chance offer that appears exactly when a shopper is about to leave."},
+      {id:"bis", icon:"📬", name:"Back-in-Stock Alerts", on:false, rules:[], desc:"“Email me when it's back” — captures demand you'd otherwise lose."},
+      {id:"wish", icon:"💜", name:"Smart Wishlist", on:false, rules:[], desc:"A heart icon on every product — shoppers save now, buy later."},
+      {id:"loyal", icon:"🏆", name:"Loyalty Engine", on:false, rules:[], desc:"Points, rewards and referrals that give customers a reason to return."}
+    ]
+  }
+};
+const ORDER=["surface","guide","convert","optimize","trust","retain"];
+const RECO_ORDER=["retain","trust","guide","optimize","surface","convert"];
+const LOOKS=[["standard","Standard"],["minimal","Minimal"],["bold","Bold"]];
+
+const APP_PAGES = {
+  announce:{
+    sub:"Surface · a sticky bar on every page", verb:"Show",
+    what:"A slim bar pinned to the top (or bottom) of every page in your store. The one message every visitor sees, no matter where they land.",
+    bullets:["Always visible — it scrolls with the shopper","Supports live tokens like “$18 left to free shipping”","Schedule it: start and end dates for sales"],
+    places:[["at the top of every page","Top of every page","top"],["at the bottom of every page","Bottom of every page","bottom"]],
+    tpls:[
+      {tag:"RECOMMENDED", name:"Free shipping over $50", desc:"“Free shipping on orders over $50” — sticky bar at the top of every page.", f:{msg:"Free shipping on orders over $50", val:"$50", place:"at the top of every page", freq:"on every visit", style:"standard"}},
+      {name:"Quiet sale notice", desc:"A one-line seasonal message at the bottom of the page. Minimal presence.", f:{msg:"Summer sale — up to 20% off", val:"20%", place:"at the bottom of every page", freq:"on every visit", style:"minimal"}}
+    ],
+    prev:(f)=>`<div class="pv-topbar">${esc(f.msg)} →</div><div class="dim"><div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div></div>`
+  },
+  smart_banner:{
+    sub:"Surface · a banner exactly where you want it", verb:"Show",
+    what:"A promo banner you can drop at any spot — top of the homepage, above the cart, below a product title. One message, surgically placed.",
+    bullets:["Choose the exact spot on the page","Three looks: minimal, standard, bold","Cart-aware: “You're $15 away from a mystery gift”"],
+    places:[["at the top of the homepage","Homepage — top","top"],["above the cart","Cart — above it","content"],["below the product title","Product page — below title","content"]],
+    tpls:[
+      {tag:"RECOMMENDED", name:"Free shipping nudge on cart", desc:"“You're almost at free shipping!” shown above the cart when the total is under $50.", f:{msg:"You're almost at free shipping!", val:"$50", place:"above the cart", freq:"on every visit", style:"standard"}},
+      {name:"Welcome-back banner", desc:"A gentle homepage greeting for returning visitors only.", f:{msg:"Welcome back — your picks are waiting", val:"", place:"at the top of the homepage", freq:"once per session per visitor", style:"minimal"}}
+    ],
+    prev:(f)=>`<div class="pv-banner">📣 ${esc(f.msg)}</div><div class="dim"><div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div></div>`
+  },
+  stock:{
+    sub:"Surface · real urgency from real inventory", verb:"Show",
+    what:"Reads your actual Shopify inventory and shows honest urgency — “only 4 left” — only when it's true.",
+    bullets:["Three tiers: medium, low, critical — you set the thresholds","US and EU visitors can each see their own stock","Exposure caps prevent urgency fatigue"],
+    places:[["on product pages","Product pages","content"],["on collection pages","Collection pages","content"]],
+    tpls:[
+      {tag:"RECOMMENDED", name:"Low-stock alert under 5", desc:"Show “Only X left” on product pages when inventory drops below 5 units.", f:{msg:"Only 4 left in stock", val:"5 units", place:"on product pages", freq:"on every visit", style:"standard"}},
+      {name:"Critical only", desc:"Stay quiet until the last unit — show urgency only at 1 remaining.", f:{msg:"Last one!", val:"1 unit", place:"on product pages", freq:"on every visit", style:"minimal"}}
+    ],
+    prev:(f)=>`<div class="pv-product"><div class="pp-img"></div><div class="pp-name">Alpine Snowboard Pro</div><span class="pv-chip hot">🔥 ${esc(f.msg)}</span></div>`
+  },
+  behave:{
+    sub:"Surface · make the store feel alive", verb:"Show",
+    what:"Live social cues — “12 people are viewing this” — blending real store activity with limits you control.",
+    bullets:["Real viewers, recent orders, or both","You set the floor and ceiling — never absurd numbers","Per-page frequency caps built in"],
+    places:[["in the corner of product pages","Product pages — corner","corner"],["in the corner of the cart page","Cart page — corner","corner"]],
+    tpls:[
+      {tag:"RECOMMENDED", name:"Live viewers on products", desc:"Show “X people are viewing this” on product pages, from live session data.", f:{msg:"12 people are viewing this right now", val:"", place:"in the corner of product pages", freq:"on every visit", style:"standard"}},
+      {name:"Recent orders only", desc:"Quieter: show only real recent purchases, nothing simulated.", f:{msg:"3 sold in the last hour", val:"", place:"in the corner of product pages", freq:"on every visit", style:"minimal"}}
+    ],
+    prev:(f)=>`<div class="dim"><div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div></div><div class="pv-toast"><span class="t-ico">👀</span><span>${esc(f.msg)}</span></div>`
+  },
+  recs:{
+    sub:"Guide · your best salesperson, automated", verb:"Show",
+    what:"“Customers also bought”, “similar products”, trending now — computed from your store's real order history, refreshed automatically.",
+    bullets:["Powered by your actual orders — no manual curation","Other apps reuse its picks automatically","Falls back gracefully when data is thin"],
+    places:[["on product pages","Product pages","content"],["on the cart page","Cart page","content"],["on the homepage","Homepage","content"]],
+    tpls:[
+      {tag:"RECOMMENDED", name:"Also-bought on products", desc:"Show 3 “customers also bought” picks on every product page.", f:{msg:"Customers also bought", val:"3 products", place:"on product pages", freq:"on every visit", style:"standard"}},
+      {name:"Trending on homepage", desc:"A “trending now” row on the homepage — great for first-time visitors.", f:{msg:"Trending now", val:"4 products", place:"on the homepage", freq:"on every visit", style:"standard"}}
+    ],
+    prev:(f)=>`<div class="dim" style="flex:none;height:80px"><div class="ph"></div><div class="ph"></div></div><div style="font-size:11px;font-weight:700;margin:10px 12px 0">${esc(f.msg)}</div><div class="pv-strip"><div class="s-card"><div class="s-img"></div>Wax Kit</div><div class="s-card"><div class="s-img"></div>Bindings</div><div class="s-card"><div class="s-img"></div>Board Bag</div></div>`
+  },
+  quiz:{
+    sub:"Guide · a short conversation, the right product", verb:"Run",
+    what:"A few friendly questions that lead each shopper to the product that fits them. Answers can also tag the customer in Shopify for later.",
+    bullets:["3–5 questions, you write them in plain words","Results map to your real collections and tags","Popup or embedded — your call"],
+    places:[["as a popup on the homepage","Homepage — popup","overlay"],["on a dedicated page","Dedicated page","content"]],
+    tpls:[
+      {tag:"RECOMMENDED", name:"Product finder, 5 questions", desc:"A 5-question flow that matches each shopper to the right product line.", f:{msg:"Find your perfect board", val:"5 questions", place:"as a popup on the homepage", freq:"once per session per visitor", style:"standard"}},
+      {name:"Mini quiz, 3 questions", desc:"The shortest useful version — three questions, one recommendation.", f:{msg:"3 quick questions", val:"3 questions", place:"on a dedicated page", freq:"on every visit", style:"minimal"}}
+    ],
+    prev:(f)=>`<div class="pv-quiz"><b>${esc(f.msg)}</b><div style="color:var(--ink-3);margin-top:3px">Question 1 of 5 — Where do you ride?</div><div class="q-opt on">🏔 Powder & backcountry</div><div class="q-opt">🏙 Park & street</div><div class="q-opt">🌲 A bit of everything</div></div>`
+  },
+  fsb:{
+    sub:"Convert · the strongest nudge in e-commerce", verb:"Show",
+    what:"A live progress bar toward your free-shipping threshold. Updates instantly as the cart changes — “You're $12 away”.",
+    bullets:["Multi-country thresholds (US $75, EU €70…)","Four dynamic states, from empty cart to unlocked","Can suggest a complementary product once unlocked"],
+    places:[["at the top of every page","Top of page (sticky)","top"],["at the bottom of every page","Bottom of page (sticky)","bottom"],["inside the cart","Inside the cart","content"]],
+    tpls:[
+      {tag:"RECOMMENDED", name:"Free shipping at $75", desc:"A sticky bar with live progress toward a $75 threshold.", f:{msg:"You're {{amount}} away from free shipping", val:"$75", place:"at the bottom of every page", freq:"on every visit", style:"standard"}},
+      {name:"Cart-only, quiet", desc:"Progress shown only inside the cart — no site-wide presence.", f:{msg:"Almost there — free shipping at {{threshold}}", val:"$75", place:"inside the cart", freq:"on every visit", style:"minimal"}}
+    ],
+    prev:(f)=>`<div class="dim"><div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div></div><div class="pv-bottombar">🚚<span style="white-space:nowrap">$12 to go</span><div class="pv-progress"><i></i></div><b style="color:var(--indigo-deep)">${esc(f.val)}</b></div>`
+  },
+  timer:{
+    sub:"Convert · honest urgency, next to the buy button", verb:"Show",
+    what:"A countdown rendered right where the decision happens — next to Add to Cart. Fixed-date, evergreen, or inventory-driven.",
+    bullets:["Evergreen mode: N minutes from the shopper's arrival","Fixed mode for real sales with real end dates","Never fakes a deadline twice for the same visitor"],
+    places:[["on product pages","Product pages","content"],["on the cart page","Cart page","content"]],
+    tpls:[
+      {tag:"RECOMMENDED", name:"24h flash sale", desc:"A 24-hour countdown near Add to Cart on all product pages.", f:{msg:"Flash sale ends in", val:"24 hours", place:"on product pages", freq:"on every visit", style:"standard"}},
+      {name:"15-min shipping window", desc:"“Order within 15:00 for same-day dispatch” — evergreen per visitor.", f:{msg:"Order within", val:"15 minutes", place:"on product pages", freq:"once per session per visitor", style:"minimal"}}
+    ],
+    prev:(f)=>`<div class="pv-product"><div class="pp-img"></div><div class="pp-name">Alpine Snowboard Pro</div><span class="pv-chip hot">⏳ ${esc(f.msg)} 04:59:12</span><div class="pv-input" style="background:var(--indigo);color:#fff;text-align:center;font-weight:700;border:none">Add to Cart</div></div>`
+  },
+  drawer:{
+    sub:"Convert · a cart that sells", verb:"Enable",
+    what:"Replaces the static cart page with a slide-out drawer: live totals, free-shipping progress and one smart upsell — no page reload.",
+    bullets:["Opens instantly on add-to-cart","Built-in upsell strip powered by your real orders","Free-shipping progress included"],
+    places:[["sliding from the right","Slide from right","side"],["sliding from the left","Slide from left","side"]],
+    tpls:[
+      {tag:"RECOMMENDED", name:"Drawer + shipping progress", desc:"Slide-right drawer with a free-shipping progress bar at $50.", f:{msg:"Your cart", val:"$50", place:"sliding from the right", freq:"on every visit", style:"standard"}},
+      {name:"Drawer only", desc:"Just the drawer — no upsell, no progress bar. Clean.", f:{msg:"Your cart", val:"", place:"sliding from the right", freq:"on every visit", style:"minimal"}}
+    ],
+    prev:(f)=>`<div class="dim"><div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div></div><div class="pv-drawer"><b>${esc(f.msg)} (2)</b><div class="pv-row"><div class="r-img"></div>Snowboard Pro<span style="margin-left:auto">$420</span></div><div class="pv-row"><div class="r-img"></div>Wax Kit<span style="margin-left:auto">$18</span></div><div style="margin-top:9px"><div class="pv-progress"><i></i></div><div style="font-size:10px;color:var(--ink-3);margin-top:4px">$12 to free shipping</div></div></div>`
+  },
+  bundles:{
+    sub:"Convert · bigger carts by design", verb:"Offer",
+    what:"“Buy these together for $135” — fixed bundles or quantity discounts, applied at checkout as real Shopify discounts.",
+    bullets:["Real checkout discounts — not visual tricks","Fixed bundles or “buy 3, get 10% off” tiers","You pick the products, Nordyx does the math"],
+    places:[["on product pages","Product pages","content"],["on the cart page","Cart page","content"]],
+    tpls:[
+      {tag:"RECOMMENDED", name:"Two-product bundle", desc:"Board + bindings at a bundle price, shown on both product pages.", f:{msg:"Better together", val:"$135", place:"on product pages", freq:"on every visit", style:"standard"}},
+      {name:"Buy 3, save 10%", desc:"A quantity-break: 10% off when buying 3+ of the same product.", f:{msg:"Buy 3, save 10%", val:"10%", place:"on product pages", freq:"on every visit", style:"standard"}}
+    ],
+    prev:(f)=>`<div style="font-size:11px;font-weight:700;margin:12px 12px 0">${esc(f.msg)} — ${esc(f.val)}</div><div class="pv-strip"><div class="s-card"><div class="s-img"></div>Board $420</div><div class="s-card" style="align-self:center;flex:none;border:none;background:none">＋</div><div class="s-card"><div class="s-img"></div>Bindings $95</div></div><div style="margin:10px 12px 0"><div class="pv-input" style="background:var(--indigo);color:#fff;text-align:center;font-weight:700;border:none">Add bundle — ${esc(f.val)}</div></div>`
+  },
+  fbt:{
+    sub:"Convert · the Amazon move", verb:"Show",
+    what:"A checkable list of complementary products with a running total and one “Add bundle” button — right on the product page.",
+    bullets:["Complementary picks from your real order data","Falls back to related products automatically","One click adds everything to the cart"],
+    places:[["on product pages","Product pages","content"]],
+    tpls:[
+      {tag:"RECOMMENDED", name:"3 complementary picks", desc:"Show a Frequently Bought Together widget with 3 picks on product pages.", f:{msg:"Frequently bought together", val:"3 products", place:"on product pages", freq:"on every visit", style:"standard"}},
+      {name:"1 smart pick", desc:"Minimal: one perfectly matched companion product.", f:{msg:"Pairs perfectly with", val:"1 product", place:"on product pages", freq:"on every visit", style:"minimal"}}
+    ],
+    prev:(f)=>`<div style="font-size:11px;font-weight:700;margin:12px 12px 0">${esc(f.msg)}</div><div style="margin:8px 12px 0;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:11px"><div class="pv-row">☑ <div class="r-img"></div> This item<span style="margin-left:auto">$420</span></div><div class="pv-row">☑ <div class="r-img"></div> Wax Kit<span style="margin-left:auto">$18</span></div><div class="pv-row">☐ <div class="r-img"></div> Stomp Pad<span style="margin-left:auto">$12</span></div><div style="display:flex;margin-top:8px;font-weight:700">Total: $438<span style="margin-left:auto;color:var(--indigo-deep)">Add both →</span></div></div>`
+  },
+  upsell:{
+    sub:"Convert · one smart suggestion, perfectly timed", verb:"Show",
+    what:"The instant something lands in the cart, suggest one complementary product with a one-click “Add for $X” button.",
+    bullets:["Triggers on add-to-cart — the highest-intent moment","One suggestion, never a wall of products","Smarter automatically as your orders grow"],
+    places:[["in the cart drawer","Cart drawer","side"],["as a small popup","Small popup","overlay"],["inline on the cart page","Cart page","content"]],
+    tpls:[
+      {tag:"RECOMMENDED", name:"Complementary add-on", desc:"When a customer adds a product, suggest its best companion in the cart drawer.", f:{msg:"Goes great with your board", val:"$18", place:"in the cart drawer", freq:"on every visit", style:"standard"}},
+      {name:"Quiet inline suggestion", desc:"A small inline suggestion on the cart page. No popups.", f:{msg:"Add a wax kit?", val:"$18", place:"inline on the cart page", freq:"on every visit", style:"minimal"}}
+    ],
+    prev:(f)=>`<div class="dim"><div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div></div><div class="pv-toast" style="right:12px;left:auto"><span class="t-ico">➕</span><span><b>${esc(f.msg)}</b><br>Wax Kit — add for ${esc(f.val)}</span></div>`
+  },
+  satc:{
+    sub:"Convert · the buy button that never disappears", verb:"Enable",
+    what:"A purchase bar that follows the shopper as they scroll the product page — price, variant and Add to Cart always within reach.",
+    bullets:["Automatically avoids chat widgets and cookie banners","Full layout on desktop, compact on mobile","Appears only after real scroll intent"],
+    places:[["at the bottom of product pages","Product pages — bottom","bottom"],["at the top of product pages","Product pages — top","top"]],
+    tpls:[
+      {tag:"RECOMMENDED", name:"Responsive sticky bar", desc:"A sticky Add to Cart bar on product pages, appearing after 20% scroll.", f:{msg:"Add to Cart", val:"after 20% scroll", place:"at the bottom of product pages", freq:"on every visit", style:"standard"}},
+      {name:"Mobile-only compact", desc:"Only on phones, only the essentials: price + button.", f:{msg:"Add to Cart", val:"mobile only", place:"at the bottom of product pages", freq:"on every visit", style:"minimal"}}
+    ],
+    prev:(f)=>`<div class="dim"><div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div></div><div class="pv-bottombar"><div class="r-img" style="width:26px;height:26px;background:var(--bg);border:1px solid var(--line);border-radius:6px"></div><span style="font-weight:600">Snowboard Pro · $420</span><span style="margin-left:auto;background:var(--indigo);color:#fff;font-weight:700;border-radius:7px;padding:5px 12px">${esc(f.msg)}</span></div>`
+  },
+  opts:{
+    sub:"Convert · personalization sells", verb:"Add",
+    what:"Custom inputs on the product page — engraving text, gift messages, file uploads. Everything shows up in the order exactly as typed.",
+    bullets:["Text, multi-line, checkbox or file upload","Character limits you control","Flows straight into the Shopify order"],
+    places:[["on product pages","Product pages","content"]],
+    tpls:[
+      {tag:"RECOMMENDED", name:"Engraving + gift note", desc:"An engraving field (max 20 chars) and an optional gift message.", f:{msg:"Add engraving (max 20 characters)", val:"20 chars", place:"on product pages", freq:"on every visit", style:"standard"}},
+      {name:"Gift note only", desc:"Just an optional gift message at no charge.", f:{msg:"Add a free gift note", val:"", place:"on product pages", freq:"on every visit", style:"minimal"}}
+    ],
+    prev:(f)=>`<div class="pv-product"><div class="pp-img"></div><div class="pp-name">Alpine Snowboard Pro</div><div class="pv-input">✏️ ${esc(f.msg)}…</div><div class="pv-input">🎁 Gift message (optional)…</div></div>`
+  },
+  exp:{
+    sub:"Optimize · every rule is testable", verb:"Run",
+    what:"Wrap any live rule in an A/B test: pick what to change, split the traffic, and let the numbers decide. The winner deploys itself.",
+    bullets:["Each visitor consistently sees one version","Pauses itself when there's a clear winner","One click makes the winner permanent"],
+    places:[["on any live rule","Any live rule","content"]],
+    tpls:[
+      {tag:"RECOMMENDED", name:"Test a banner text", desc:"A/B test two headlines on your live Smart Banner — measure clicks.", f:{msg:"Banner headline A vs B", val:"50/50 split", place:"on any live rule", freq:"on every visit", style:"standard"}},
+      {name:"Test a shipping threshold", desc:"Does $50 vs $75 free shipping move more people to checkout?", f:{msg:"$50 vs $75 threshold", val:"50/50 split", place:"on any live rule", freq:"on every visit", style:"standard"}}
+    ],
+    prev:(f)=>`<div style="font-size:11px;font-weight:700;margin:12px 12px 0">🧪 ${esc(f.msg)}</div><div class="pv-split"><div class="v"><b>Variant A</b><div class="ph" style="min-height:34px"></div><div class="bar"><i style="width:48%"></i></div>4.8% CTR</div><div class="v" style="border-color:var(--indigo)"><b style="color:var(--indigo-deep)">Variant B ↑</b><div class="ph" style="min-height:34px"></div><div class="bar"><i style="width:71%"></i></div>7.1% CTR</div></div>`
+  },
+  reviews:{
+    sub:"Trust · the reviews you already own, working harder", verb:"Show",
+    what:"A beautiful display layer for reviews stored in your existing platform — Judge.me, Yotpo, Stamped, Okendo, Loox. No migration, nothing moves.",
+    bullets:["Connects to your current review platform as-is","Star summary + latest reviews on every product page","You choose how many and where"],
+    places:[["on product pages","Product pages","content"],["on the homepage","Homepage","content"]],
+    tpls:[
+      {tag:"RECOMMENDED", name:"Stars + 5 latest", desc:"Star summary and the 5 most recent reviews on every product page.", f:{msg:"Rated 4.8 by 214 customers", val:"5 reviews", place:"on product pages", freq:"on every visit", style:"standard"}},
+      {name:"Stars only", desc:"Just the star rating below the product title. Quietest option.", f:{msg:"★★★★★ 4.8", val:"stars only", place:"on product pages", freq:"on every visit", style:"minimal"}}
+    ],
+    prev:(f)=>`<div class="pv-product"><div class="pp-name">Alpine Snowboard Pro</div><div class="pv-stars">★★★★★</div><div style="font-size:10.5px;color:var(--ink-3);margin-bottom:8px">${esc(f.msg)}</div><div style="border-top:1px dashed var(--line);padding-top:7px;font-size:10.5px">“Best board I've ever ridden.” — Maya</div><div style="border-top:1px dashed var(--line);padding-top:7px;margin-top:7px;font-size:10.5px">“Fast shipping, great quality.” — Tom</div></div>`
+  },
+  social:{
+    sub:"Trust · proof that people are buying", verb:"Show",
+    what:"Real-time trust signals from your store's actual activity — recent purchases, live viewers, trending products — as subtle corner notes.",
+    bullets:["Only real events from your store","Frequency caps so it never feels spammy","Anonymized names, always"],
+    places:[["in the corner of product pages","Product pages — corner","corner"],["in the corner, store-wide","Whole store — corner","corner"]],
+    tpls:[
+      {tag:"RECOMMENDED", name:"Recent purchases + viewers", desc:"“Recent purchases” (48h window) and “live visitors” on all product pages.", f:{msg:"Dana from Tel Aviv just bought this", val:"48h window", place:"in the corner of product pages", freq:"on every visit", style:"standard"}},
+      {name:"Purchases only", desc:"Just recent-purchase notes, nothing else.", f:{msg:"Ordered 3 times today", val:"24h window", place:"in the corner of product pages", freq:"once per session per visitor", style:"minimal"}}
+    ],
+    prev:(f)=>`<div class="dim"><div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div></div><div class="pv-toast"><span class="t-ico">🛍</span><span>${esc(f.msg)} · <span style="color:var(--ink-3)">2 min ago</span></span></div>`
+  },
+  exit:{
+    sub:"Retain · appears at the moment of leaving", verb:"Show",
+    what:"A shopper is about to close the tab. Right at that moment — and only then — a small window appears with one last reason to stay.",
+    bullets:["Triggers only on a real exit signal — cursor leaving, or fast scroll-up on mobile","Shows once per visitor per session, never nags","Works with your existing Shopify discount codes"],
+    places:[["on the cart page","Cart page","overlay"],["across the whole store","Whole store","overlay"]],
+    tpls:[
+      {tag:"RECOMMENDED", name:"10% off, once per session", desc:"A 10% discount when a visitor is about to leave the cart page.", f:{msg:"Wait — here's 10% off your order", val:"10%", place:"on the cart page", freq:"once per session per visitor", style:"standard"}},
+      {name:"Free-shipping reminder", desc:"No discount — remind them how close they are to free shipping.", f:{msg:"You're only $12 from free shipping!", val:"", place:"on the cart page", freq:"once per session per visitor", style:"minimal"}}
+    ],
+    prev:(f)=>`<div class="dim"><div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div></div><div class="pv-modal"><div class="pv-modal-card"><h4>${esc(f.msg)}</h4><p>Valid for the next 15 minutes.</p>${f.val?`<div class="pv-code">STAY${esc(f.val).replace(/\D/g,'')||'10'}</div>`:''}<div class="pv-input" style="background:var(--indigo);color:#fff;text-align:center;font-weight:700;border:none">Claim it</div></div></div>`
+  },
+  bis:{
+    sub:"Retain · capture the demand you'd lose", verb:"Offer",
+    what:"When a variant is out of stock, the Add to Cart button becomes “Email me when it's back”. One automatic email when inventory returns.",
+    bullets:["Replaces the dead-end out-of-stock moment","One email per restock — never spammy","Subscribers visible right here in your dashboard"],
+    places:[["on product pages","Product pages","content"]],
+    tpls:[
+      {tag:"RECOMMENDED", name:"Default email alert", desc:"Show the back-in-stock form whenever the selected variant is out of stock.", f:{msg:"Email me when it's back", val:"", place:"on product pages", freq:"on every visit", style:"standard"}},
+      {name:"With a soft discount", desc:"Sweeten the wait: the restock email includes a 5% code.", f:{msg:"Get 5% off when it's back", val:"5%", place:"on product pages", freq:"on every visit", style:"standard"}}
+    ],
+    prev:(f)=>`<div class="pv-product"><div class="pp-img"></div><div class="pp-name">Alpine Snowboard Pro</div><span class="pv-chip soft">Out of stock</span><div class="pv-input">✉️ your@email.com</div><div class="pv-input" style="background:var(--indigo);color:#fff;text-align:center;font-weight:700;border:none">${esc(f.msg)}</div></div>`
+  },
+  wish:{
+    sub:"Retain · save now, buy later", verb:"Enable",
+    what:"A heart icon on every product card and page. Guests save locally; signed-in customers keep their list across devices.",
+    bullets:["Works for guests too — no login wall","Syncs to the customer account when they sign in","A “Saved items” page appears in their account"],
+    places:[["on product pages and cards","Products + cards","content"],["on product pages only","Product pages only","content"]],
+    tpls:[
+      {tag:"RECOMMENDED", name:"Hearts everywhere", desc:"Heart icon on product pages and product cards, 50-item cap.", f:{msg:"♡ Save for later", val:"50 items", place:"on product pages and cards", freq:"on every visit", style:"standard"}},
+      {name:"Product pages only", desc:"Minimal: hearts only on the product page itself.", f:{msg:"♡ Save", val:"50 items", place:"on product pages only", freq:"on every visit", style:"minimal"}}
+    ],
+    prev:(f)=>`<div class="pv-product" style="position:relative"><div class="pv-heart">💜</div><div class="pp-img"></div><div class="pp-name">Alpine Snowboard Pro</div><span style="font-size:10.5px;color:var(--ink-3)">${esc(f.msg)}</span></div>`
+  },
+  loyal:{
+    sub:"Retain · a reason to come back", verb:"Run",
+    what:"Points on purchases, reviews and referrals. Customers redeem for discounts. A small widget shows their balance everywhere.",
+    bullets:["Earn on orders, reviews, birthdays, referrals","Redeem as percentage or fixed discounts","Balance widget in the corner of every page"],
+    places:[["in the corner, store-wide","Whole store — corner","corner"]],
+    tpls:[
+      {tag:"RECOMMENDED", name:"1 point per $1", desc:"Give 1 point per $1 spent; 500 points = 10% off.", f:{msg:"Earn points on every order", val:"500 pts = 10%", place:"in the corner, store-wide", freq:"on every visit", style:"standard"}},
+      {name:"Referrals only", desc:"Start with just referral rewards — give $10, get $10.", f:{msg:"Give $10, get $10", val:"$10", place:"in the corner, store-wide", freq:"on every visit", style:"minimal"}}
+    ],
+    prev:(f)=>`<div class="dim"><div class="ph"></div><div class="ph"></div><div class="ph"></div><div class="ph"></div></div><div class="pv-toast"><span class="t-ico">🏆</span><span><b>${esc(f.msg)}</b><br>${esc(f.val)}</span></div>`
+  }
+};
+
+/* ============ STATE ============ */
+let currentApp=null,currentStageKey=null,selectedTpl=0,lastStageKey="surface",customMode=false,addRuleMode=false,editRuleIdx=null,currentStyle="standard";
+let lastCreated=null;
+let globalPause=false,globalBudget=false;
+let ACTIVITY_LOG=[
+  {when:"32m ago",who:"yuval@automatestreams.ai",type:"system",target:"nordyx-bwffg3kf.myshopify.com",details:"Store connected · OAuth install"}
+];
+function logActivity(type,target,details){
+  ACTIVITY_LOG.unshift({when:"just now",who:TEAM_ACTOR(),type,target,details});
+}
+
+/* ---- TEAM & PERMISSIONS ---- */
+let TEAM=[
+  {name:"Yuval Bloomberg", email:"yuval@automatestreams.ai", role:"Owner"}
+];
+let currentViewRole="owner"; // owner | manager | editor | viewer — simulates what a team member with that role would see
+function TEAM_ACTOR(){
+  if(currentViewRole==="owner")return"You";
+  const m=TEAM.find(t=>t.role.toLowerCase()===currentViewRole);
+  return m?m.name:"You";
+}
+function canEdit(){return currentViewRole!=="viewer"}
+function canInstallApps(){return currentViewRole==="owner"||currentViewRole==="manager"}
+function canManageSafety(){return currentViewRole==="owner"}
+function canManageTeam(){return currentViewRole==="owner"}
+function roleLabel(){return{owner:"Owner",manager:"Manager",editor:"Editor",viewer:"Viewer"}[currentViewRole]}
+
+function showBlockToast(msg){showToast("🔒 "+msg)}
+function showToast(msg){
+  const t=document.getElementById("block-toast");
+  t.textContent=msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer=setTimeout(()=>t.classList.remove("show"),2600);
+}
+function guard(allowed,msg){
+  if(!allowed){showBlockToast(msg||`Your role (${roleLabel()}) doesn't allow this.`);return false;}
+  return true;
+}
+function setViewRole(r){
+  currentViewRole=r;
+  document.getElementById("role-switch").value=r;
+  document.querySelectorAll(".role-card").forEach(c=>c.classList.remove("active"));
+  document.getElementById("rc-"+r)?.classList.add("active");
+  renderRoleBanner();
+  document.getElementById("new-rule-btn").disabled=!canEdit();
+  // re-render whichever screen is visible so button states catch up
+  if(!document.getElementById("screen-overview").classList.contains("hidden")) selectStage(currentStageKey||lastStageKey);
+}
+function pickRoleCard(r){
+  setViewRole(r);
+  showToast(`👤 Now previewing as ${roleLabel()}${r==='owner'?' — your own view':''}.`);
+}
+function renderRoleBanner(){
+  const el=document.getElementById("role-banner");
+  if(currentViewRole==="owner"){el.classList.add("hidden");return;}
+  el.classList.remove("hidden");
+  const desc={
+    manager:"Managers can build and edit rules and view Analytics, but can't touch Safety or Team.",
+    editor:"Editors can create and edit rules in Architect only — no new-app installs, no Safety, no Team.",
+    viewer:"Viewers see everything but can't change anything on this store."
+  }[currentViewRole];
+  el.innerHTML=`<span>👤</span><span><b>Previewing as ${roleLabel()}.</b> ${desc}</span><button class="btn btn-sm" onclick="setViewRole('owner');document.getElementById('role-switch').value='owner'">Back to my own view</button>`;
+}
+function guardedOpenArchitect(){
+  if(!guard(canEdit(),"This role can't create new rules.")) return;
+  openArchitect();
+}
+function inviteTeamMember(){
+  if(!guard(canManageTeam(),"Only the Owner can invite team members.")) return;
+  const email=document.getElementById("team-email").value.trim();
+  const role=document.getElementById("team-role").value;
+  if(!email)return;
+  const name=email.split("@")[0].replace(/[._]/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+  TEAM.push({name,email,role:role[0].toUpperCase()+role.slice(1)});
+  logActivity("system","Team",`Invited ${email} as ${role}`);
+  document.getElementById("team-email").value="";
+  renderTeam();
+}
+function removeTeamMember(i){
+  if(!guard(canManageTeam(),"Only the Owner can remove team members.")) return;
+  const m=TEAM[i];
+  TEAM.splice(i,1);
+  logActivity("system","Team",`Removed ${m.email}`);
+  renderTeam();
+}
+function openTeam(){
+  document.getElementById("crumb").textContent="Team";
+  renderTeam();
+  document.querySelectorAll(".role-card").forEach(c=>c.classList.remove("active"));
+  document.getElementById("rc-"+currentViewRole)?.classList.add("active");
+  show("screen-team");
+}
+function renderTeam(){
+  document.getElementById("team-count").textContent=`${TEAM.length} people`;
+  document.getElementById("team-count-nav").textContent=TEAM.length>1?TEAM.length:"";
+  document.getElementById("team-list").innerHTML=TEAM.map((t,i)=>`
+    <div class="team-row">
+      <div class="team-avatar">${t.name.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase()}</div>
+      <div><div class="team-name">${esc(t.name)}</div><div class="team-email">${esc(t.email)}</div></div>
+      <div class="rr-right">
+        <span class="role-badge ${t.role==='Owner'?'owner':''}">${t.role}</span>
+        ${t.role!=='Owner'?`<button class="btn btn-sm" onclick="removeTeamMember(${i})">Remove</button>`:''}
+      </div>
+    </div>`).join("");
+}
+
+
+/* ============ HELPERS ============ */
+function esc(s){return String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function liveCount(a){return a.rules.filter(r=>r.live).length}
+function stageState(key){
+  const apps=STAGES[key].apps,on=apps.filter(a=>a.on).length;
+  if(!on)return"none";
+  if(key==="convert"&&on>=2)return"full";
+  return on===apps.length?"full":"part";
+}
+function stageChip(key){
+  const live=STAGES[key].apps.reduce((s,a)=>s+(a.on?liveCount(a):0),0);
+  const st=stageState(key);
+  return st==="none"?"NOT COVERED":`${live} LIVE · ${st==="full"?"COVERED":"PARTIAL"}`;
+}
+function nextStageKey(){return RECO_ORDER.find(k=>stageState(k)==="none")||null}
+function findApp(id){for(const k of ORDER){const a=STAGES[k].apps.find(x=>x.id===id);if(a)return{app:a,stage:k}}return null}
+function totals(){let n=0;ORDER.forEach(k=>STAGES[k].apps.forEach(a=>{if(a.on)n++}));return n}
+
+/* ============ WORDING / LANGUAGE CHECK ============ */
+const TYPOS={"shiping":"shipping","freee":"free","recieve":"receive","chekout":"checkout","custmer":"customer","discont":"discount","bannner":"banner","ofer":"offer","summmer":"summer","secound":"second"};
+function checkWording(text){
+  if(!text||!text.trim())return{status:"empty"};
+  if(/[\u0590-\u05FF]/.test(text))return{status:"lang",note:"Written in Hebrew — most of your shoppers see the store in English."};
+  const words=text.split(/\b/);let fixed=text,hit=false;
+  words.forEach(w=>{const lw=w.toLowerCase();if(TYPOS[lw]){hit=true;fixed=fixed.replace(new RegExp(w,"g"),w[0]===w[0].toUpperCase()?TYPOS[lw][0].toUpperCase()+TYPOS[lw].slice(1):TYPOS[lw]);}});
+  if(hit)return{status:"typo",suggestion:fixed};
+  return{status:"ok"};
+}
+function renderMsgCheck(elId,inputId,extraCb){
+  const el=document.getElementById(elId);
+  const val=document.getElementById(inputId).value;
+  const c=checkWording(val);
+  if(c.status==="ok"){el.className="msg-check ok";el.innerHTML="✓ Reads well — ready for shoppers";}
+  else if(c.status==="typo"){
+    el.className="msg-check warn";
+    el.innerHTML=`Did you mean: <b>"${esc(c.suggestion)}"</b>? <button class="fix" onclick="applyFix('${inputId}','${elId}',${extraCb?`'${extraCb}'`:null})">Fix it</button>`;
+    el.dataset.fix=c.suggestion;
+  }
+  else if(c.status==="lang"){
+    el.className="msg-check warn";
+    el.innerHTML=`⚠ ${c.note} You can keep it — just making sure it's on purpose.`;
+  }
+  else{el.className="msg-check";el.innerHTML="";}
+}
+function applyFix(inputId,elId,cbName){
+  const el=document.getElementById(elId);
+  document.getElementById(inputId).value=el.dataset.fix||document.getElementById(inputId).value;
+  if(cbName&&window[cbName])window[cbName]();
+}
+
+/* ============ SHARED PLACEMENT MAP ============ */
+function renderPmapInto(mapId,meta,activePlace,pickFnName){
+  const activeZone=(meta.places.find(p=>p[0]===activePlace)||meta.places[0])[2];
+  const zonesAvail=[...new Set(meta.places.map(p=>p[2]))];
+  const ALLZ=["top","content","bottom","side","overlay","corner"];
+  document.getElementById(mapId).innerHTML=ALLZ
+    .filter(z=>zonesAvail.includes(z)||["top","content","bottom"].includes(z))
+    .map(z=>{
+      const avail=zonesAvail.includes(z);
+      return `<div class="pz ${z} ${z===activeZone?'on':''}" ${avail?`onclick="${pickFnName}('${z}')"`:'style="opacity:.35;cursor:default"'}></div>`;
+    }).join("");
+}
+
+/* ============ CHROME ============ */
+function renderChrome(){
+  const nav=document.getElementById("sidenav");nav.innerHTML="";
+  ORDER.forEach(k=>{
+    const s=STAGES[k],live=s.apps.filter(a=>a.on).length;
+    nav.innerHTML+=`<button class="nav-item" onclick="goOverview('${k}')"><span class="dot ${stageState(k)}"></span>${s.name}<span class="n">${live}</span></button>`;
+  });
+  const rail=document.getElementById("rail");rail.innerHTML="";
+  const nk=nextStageKey();
+  ORDER.forEach(k=>{
+    const s=STAGES[k];
+    rail.innerHTML+=`
+    <button class="stage ${stageState(k)}" id="stage-${k}" onclick="selectStage('${k}')">
+      <div class="stage-node">${s.icon}</div>
+      <div class="stage-name">${s.name}</div>
+      <div class="stage-q">${s.q}</div>
+      <div class="stage-chip">${stageChip(k)}</div>
+      ${k===nk?'<div class="next-pin">YOUR NEXT STEP</div>':''}
+    </button>`;
+  });
+  document.getElementById("healthsub").innerHTML=
+    `Your store <b>nordyx-bwffg3kf</b> has <b>${totals()} apps live</b>. Shoppers saw them <b>212 times</b> in the last 24 hours.`;
+}
+
+/* ============ STAGE PANEL ============ */
+function getRuleZone(app){
+  const meta=APP_PAGES[app.id];
+  const rule=app.rules[0];
+  const place=(rule&&rule.f&&rule.f.place)||meta.tpls[0].f.place;
+  const hit=meta.places.find(p=>p[0]===place);
+  return hit?hit[2]:meta.places[0][2];
+}
+function globalOverlayConflicts(){
+  const list=[];
+  ORDER.forEach(k=>STAGES[k].apps.forEach(a=>{
+    if(a.on&&getRuleZone(a)==="overlay")list.push({app:a,stage:k});
+  }));
+  return list;
+}
+let conflictPriority={};
+function setPriority(id,val){conflictPriority[id]=+val;renderChrome();selectStage(currentStageKey);}
+
+function selectStage(key){
+  lastStageKey=key;currentStageKey=key;
+  const s=STAGES[key];
+  document.querySelectorAll(".stage").forEach(el=>el.classList.remove("selected"));
+  document.getElementById(`stage-${key}`)?.classList.add("selected");
+  const activeCount=s.apps.filter(a=>a.on).length;
+
+  let html=`
+    <div class="panel-head">
+      <h3>${s.icon} &nbsp;Inside ${s.name}</h3>
+      <span class="panel-count">${s.apps.length} apps · ${activeCount} active</span>
+    </div>
+    <div class="panel-desc">${s.desc}</div>`;
+
+  const conflicts=globalOverlayConflicts();
+  const inThisStage=conflicts.some(c=>c.stage===key);
+  if(conflicts.length>=2&&inThisStage){
+    html+=`
+    <div class="conflict-banner">
+      <span style="font-size:17px">⚠️</span>
+      <div style="flex:1">
+        <b>${conflicts.length} apps could pop up on top of each other.</b>
+        These all interrupt the shopper the same way — Nordyx will only ever show the highest-priority one at a time. Set the order:
+        <div class="conflict-apps">
+          ${conflicts.map(c=>`<span class="conflict-chip">${c.app.icon} ${c.app.name}
+            <select onchange="setPriority('${c.app.id}',this.value)">
+              ${conflicts.map((_,i)=>`<option value="${i+1}" ${((conflictPriority[c.app.id]||conflicts.indexOf(c)+1)===i+1)?'selected':''}>${i+1}${i===0?' (shown first)':''}</option>`).join("")}
+            </select></span>`).join("")}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  if(s.reco&&!s.apps.find(a=>a.id===s.reco.app)?.on){
+    html+=`
+    <div class="reco">
+      <div><b>⚡ ${s.reco.title}</b> · ${s.reco.time} to set up
+        <div class="reco-why">${s.reco.why}</div></div>
+      <button class="btn btn-primary btn-sm" onclick="openApp('${s.reco.app}','${key}')">Set it up →</button>
+    </div>`;
+  }
+
+  html+=`<div class="apps">`;
+  s.apps.forEach(a=>{
+    const rc=a.rules.length;
+    html+=`
+    <div class="appcard">
+      <div class="appcard-top">
+        <div class="a-icon">${a.icon}</div>
+        <div class="a-name">${a.name}</div>
+        <span class="a-status ${a.on?'on':'off'}">${a.on?'ACTIVE':'OFF'}</span>
+      </div>
+      <div class="a-desc">${a.desc}</div>
+      <div class="a-foot">
+        ${a.on
+          ?`<span class="a-rules"><b>${rc} rule${rc>1?'s':''}</b> powering it${a.warn?' · <span style="color:#B45309;font-weight:600">duplicates found</span>':''}</span>
+            <button class="btn btn-sm a-cta" onclick="openManage('${a.id}','${key}')">${a.warn?'Review & merge':'Manage'}</button>`
+          :`<span class="a-rules">Not on your store yet</span>
+            <button class="btn btn-primary btn-sm a-cta" onclick="openApp('${a.id}','${key}')">Add to store</button>`}
+      </div>
+    </div>`;
+  });
+  html+=`</div>
+    <div class="rules-hint">
+      <span class="bulb">💡</span>
+
+      <span><b>What's a rule?</b> Just the instruction an app follows, written in plain words — like
+      <i>"show the banner only when the cart is under $50."</i>
+      Nothing for you to do here: when you add an app, its first rule is created for you, ready to go.
+      And if you ever want to change it — it's just as simple, right from here.</span>
+    </div>`;
+
+  document.getElementById("panel").innerHTML=html;
+}
+
+/* ============ APP PAGE ============ */
+function openApp(id,stageKey,asAddRule,editIdx){
+  const f=findApp(id);if(!f)return;
+  const freshInstall=!f.app.on&&!asAddRule&&(editIdx==null);
+  if(freshInstall&&!guard(canInstallApps(),"This role can't install new apps — ask an Owner or Manager."))return;
+  if(!freshInstall&&!guard(canEdit(),"This role can't edit rules — viewing only."))return;
+  currentApp=f.app;currentStageKey=stageKey||f.stage;
+  selectedTpl=0;addRuleMode=!!asAddRule;editRuleIdx=(editIdx??null);
+  customMode=editRuleIdx!==null;
+  const meta=APP_PAGES[id];
+  const s=STAGES[currentStageKey];
+
+  document.getElementById("crumb").textContent=`Journey › ${s.name} › ${currentApp.name}`;
+  document.getElementById("app-strip").innerHTML=`<i></i>${s.icon} ${s.name} stage — "${s.q}"`;
+
+  const hideHero=addRuleMode||editRuleIdx!==null;
+  document.getElementById("apphero").classList.toggle("hidden",hideHero);
+  document.getElementById("addrule-strip").classList.toggle("hidden",!hideHero);
+  if(hideHero){
+    document.getElementById("ar-icon").textContent=currentApp.icon;
+    document.getElementById("ar-text").innerHTML=editRuleIdx!==null
+      ?`Editing a rule of <b>${currentApp.name}</b> — save when you're happy, or go back and nothing changes.`
+      :`Adding another rule to <b>${currentApp.name}</b> — everything it already runs stays untouched.`;
+  }else{
+    document.getElementById("app-icon").textContent=currentApp.icon;
+    document.getElementById("app-title").textContent=currentApp.name;
+    document.getElementById("app-sub").textContent=meta.sub;
+    document.getElementById("app-what").textContent=meta.what;
+    document.getElementById("app-bullets").innerHTML=meta.bullets.map(b=>`<div><span class="ck">✓</span><span>${b}</span></div>`).join("");
+  }
+
+  document.getElementById("choose-title").textContent=
+    editRuleIdx!==null?"Edit the rule":addRuleMode?"What should the new rule do?":"How should it start?";
+  document.getElementById("install-btn").textContent=
+    editRuleIdx!==null?"Save changes →":addRuleMode?"Add this rule →":"Add to my store →";
+
+  const pl=document.getElementById("f-place");
+  pl.innerHTML=meta.places.map(p=>`<option value="${esc(p[0])}">${esc(p[1])}</option>`).join("");
+
+  renderTpls();
+  const startF=(editRuleIdx!==null&&currentApp.rules[editRuleIdx]?.f)?currentApp.rules[editRuleIdx].f:meta.tpls[0].f;
+  loadFields(startF);
+  refreshAll();
+  show("screen-app");
+}
+
+function renderTpls(){
+  const meta=APP_PAGES[currentApp.id];
+  const el=document.getElementById("tpls");
+  let html=meta.tpls.map((t,i)=>`
+    <button class="tpl ${!customMode&&selectedTpl===i?'sel':''}" onclick="pickTpl(${i})">
+      ${t.tag?`<span class="tpl-tag">${t.tag}</span>`:''}
+      <span class="radio"></span>
+      <h4>${t.name}</h4><p>${t.desc}</p>
+    </button>`).join("");
+  html+=`
+    <button class="tpl ${customMode?'sel':''}" onclick="pickCustom()">
+      <span class="radio"></span>
+      <h4>✎ Customize it myself</h4>
+      <p>Shape the message, the look, the spot on the page and the timing — with both presets one click away.</p>
+    </button>`;
+  el.innerHTML=html;
+  document.getElementById("editor").classList.toggle("hidden",!customMode);
+}
+
+function pickTpl(i){selectedTpl=i;customMode=false;loadFields(APP_PAGES[currentApp.id].tpls[i].f);renderTpls();refreshAll()}
+function pickCustom(){customMode=true;renderTpls();refreshAll()}
+function applyPreset(i){const t=APP_PAGES[currentApp.id].tpls;loadFields(t[Math.min(i,t.length-1)].f);refreshAll()}
+function loadFields(f){
+  document.getElementById("f-msg").value=f.msg;
+  document.getElementById("f-val").value=f.val;
+  document.getElementById("f-place").value=f.place;
+  document.getElementById("f-freq").value=f.freq;
+  currentStyle=f.style||"standard";
+}
+function readFields(){
+  return{
+    msg:document.getElementById("f-msg").value,
+    val:document.getElementById("f-val").value,
+    place:document.getElementById("f-place").value,
+    freq:document.getElementById("f-freq").value,
+    style:currentStyle
+  };
+}
+function onEdit(){refreshAll()}
+function pickLook(id){currentStyle=id;refreshAll()}
+function pickZone(zone){
+  const meta=APP_PAGES[currentApp.id];
+  const hit=meta.places.find(p=>p[2]===zone);
+  if(hit){document.getElementById("f-place").value=hit[0];refreshAll();}
+}
+function composeRule(f){
+  const meta=APP_PAGES[currentApp.id];
+  let r=`${meta.verb} "${f.msg}"`;
+  if(f.val)r+=` (${f.val})`;
+  r+=` ${f.place}, ${f.freq}`;
+  if(f.style&&f.style!=="standard")r+=`, in a ${f.style} look`;
+  return r+".";
+}
+function refreshAll(){
+  const f=readFields();
+  const meta=APP_PAGES[currentApp.id];
+  const pv=document.getElementById("pv-stage");
+  pv.innerHTML=meta.prev(f);
+  pv.className="store-stage style-"+f.style;
+  document.getElementById("looks").innerHTML=LOOKS.map(l=>`
+    <button class="look ${currentStyle===l[0]?'sel':''}" onclick="pickLook('${l[0]}')">
+      <span class="sw sw-${l[0]}"></span>${l[1]}
+    </button>`).join("");
+  renderPmapInto("pmap",meta,f.place,"pickZone");
+  document.getElementById("rule-live").textContent=composeRule(f);
+  renderMsgCheck("msg-check","f-msg","refreshAll");
+}
+
+/* ============ INSTALL / SAVE -> SUCCESS ============ */
+function install(){
+  const f=readFields();
+  const text=composeRule(f);
+
+  if(editRuleIdx!==null){
+    const r=currentApp.rules[editRuleIdx];
+    r.history=r.history||[];
+    r.history.unshift({text:r.text,when:"just now"});
+    r.text=text;r.f={...f};r.version=(r.version||1)+1;
+    lastCreated={app:currentApp,idx:editRuleIdx,stageKey:currentStageKey};
+    logActivity("rule",currentApp.name,`Updated to v${r.version}`);
+    fillSuccess("Rule updated","All set — here's the updated instruction, in plain words:",currentApp.rules[editRuleIdx]);
+  }else if(currentApp.on){
+    const r={text,live:true,id:"RUL_"+Math.random().toString(16).slice(2,10),f:{...f},version:1,history:[]};
+    currentApp.rules.push(r);
+    lastCreated={app:currentApp,idx:currentApp.rules.length-1,stageKey:currentStageKey};
+    logActivity("rule",currentApp.name,"Rule created");
+    fillSuccess(`New rule added to ${currentApp.name}`,"Here it is — the new instruction, in plain words:",r);
+  }else{
+    const r={text,live:true,id:"RUL_"+Math.random().toString(16).slice(2,10),f:{...f},version:1,history:[]};
+    currentApp.on=true;currentApp.rules=[r];
+    lastCreated={app:currentApp,idx:0,stageKey:currentStageKey};
+    logActivity("rule",currentApp.name,"App added to store · first rule created");
+    fillSuccess(`${currentApp.name} is live on your store`,"Nordyx created its first rule for you. A rule is simply the instruction, in plain words:",r);
+  }
+  renderChrome();
+  show("screen-success");
+}
+
+function fillSuccess(title,sub,rule){
+  document.getElementById("ok-title").textContent=title;
+  document.getElementById("ok-sub").textContent=sub;
+  document.getElementById("ok-rule").textContent=`"${rule.text}"`;
+  document.getElementById("ok-id").textContent=rule.id;
+  const chip=document.getElementById("ok-live");
+  chip.textContent=rule.live?"● LIVE":"● PAUSED";
+  chip.style.color=rule.live?"#047857":"var(--ink-3)";
+  document.getElementById("ok-pause-sw").classList.toggle("off",!rule.live);
+  document.getElementById("ok-pause-label").textContent=rule.live?"Running":"Paused";
+  document.getElementById("ok-manage-btn").onclick=()=>openManage(lastCreated.app.id,lastCreated.stageKey);
+  const nk=nextStageKey();
+  document.getElementById("ok-foot").innerHTML=nk
+    ?`Your journey just got stronger. Next exposed stage: <b>${STAGES[nk].name}</b> — "${STAGES[nk].q}"`
+    :`Every stage of your journey now has coverage. 🎉`;
+}
+
+function showLivePreview(){
+  const app=lastCreated.app;
+  const rule=app.rules[lastCreated.idx];
+  const f=rule.f||APP_PAGES[app.id].tpls[0].f;
+  const pv=document.getElementById("live-pv");
+  pv.innerHTML=APP_PAGES[app.id].prev(f);
+  pv.className="store-stage style-"+(f.style||"standard");
+  document.getElementById("live-modal").classList.remove("hidden");
+}
+function closeLivePreview(){document.getElementById("live-modal").classList.add("hidden")}
+function editCreatedRule(){openApp(lastCreated.app.id,lastCreated.stageKey,false,lastCreated.idx)}
+function pauseCreatedRule(sw){
+  sw.classList.toggle("off");
+  const rule=lastCreated.app.rules[lastCreated.idx];
+  rule.live=!sw.classList.contains("off");
+  document.getElementById("ok-pause-label").textContent=rule.live?"Running":"Paused";
+  const chip=document.getElementById("ok-live");
+  chip.textContent=rule.live?"● LIVE":"● PAUSED";
+  chip.style.color=rule.live?"#047857":"var(--ink-3)";
+  renderChrome();
+}
+
+/* ============ MANAGE ============ */
+function openManage(id,stageKey){
+  const f=findApp(id);if(!f)return;
+  currentApp=f.app;currentStageKey=stageKey||f.stage;
+  const s=STAGES[currentStageKey];
+  document.getElementById("crumb").textContent=`Journey › ${s.name} › ${currentApp.name}`;
+  document.getElementById("m-strip").innerHTML=`<i></i>${s.icon} ${s.name} stage — "${s.q}"`;
+  document.getElementById("m-icon").textContent=currentApp.icon;
+  document.getElementById("m-title").textContent=currentApp.name;
+  document.getElementById("m-sub").textContent=APP_PAGES[currentApp.id]?.sub||"";
+  document.getElementById("m-add").onclick=()=>openApp(currentApp.id,currentStageKey,true);
+  renderManageBody();
+  show("screen-manage");
+}
+function renderManageBody(merged){
+  const rules=currentApp.rules;
+  const mb=document.getElementById("m-merge");
+  if(currentApp.warn){
+    const n=rules.length;
+    mb.innerHTML=`
+    <div class="merge-banner">
+      <span style="font-size:17px">⚠️</span>
+      <div><b>${n} rules here say the same thing.</b>
+        <div class="mb-sub">Shoppers may see the same bar stacked ${n} times. One click keeps one and quietly archives the rest — nothing is deleted, and it's reversible.</div>
+      </div>
+      <button class="btn btn-sm" onclick="mergeRules()">Keep one, archive ${n-1}</button>
+    </div>`;
+  }else if(merged){
+    mb.innerHTML=`<div class="merge-done">✓&nbsp; Done. One rule kept, ${merged} archived — you can restore any of them, anytime.</div>`;
+  }else{
+    mb.innerHTML="";
+  }
+  document.getElementById("m-count").textContent=`${rules.filter(r=>r.live).length} live · ${rules.length} total`;
+  const wrap=document.getElementById("m-rules");
+  const MAX=6;
+  wrap.innerHTML=rules.slice(0,MAX).map((r,i)=>{
+    const hasHist=r.history&&r.history.length;
+    return `
+    <div class="rrow ${r.live?'':'paused'}" id="rrow-${i}">
+      <div>
+        <div class="rr-text">"${esc(r.text)}"</div>
+        <div class="rr-id">${r.id} · v${r.version||1} · created recently · by you</div>
+        ${hasHist?`<button class="rr-history" onclick="toggleHistory(${i})">View earlier versions (${r.history.length})</button><div class="history-panel hidden" id="hist-${i}">${r.history.map((h,j)=>`<div class="history-line"><span>v${(r.version||1)-1-j}</span><span>"${esc(h.text)}"</span><span style="color:var(--ink-3)">${h.when}</span><button class="h-restore" onclick="restoreVersion(${i},${j})">Restore</button></div>`).join("")}</div>`:""}
+      </div>
+      <div class="rr-right">
+        <button class="btn btn-sm" onclick="openApp('${currentApp.id}','${currentStageKey}',false,${i})">Edit</button>
+        <span class="live-chip ${r.live?'':'paused'}" id="rchip-${i}"><i></i>${r.live?'LIVE':'PAUSED'}</span>
+        <button class="switch ${r.live?'':'off'}" onclick="toggleRule(${i},this)"><i></i></button>
+      </div>
+    </div>`;
+  }).join("")
+    +(rules.length>MAX?`<div class="rrow more">+ ${rules.length-MAX} more identical rules…</div>`:"");
+}
+function toggleHistory(i){document.getElementById(`hist-${i}`).classList.toggle("hidden")}
+function restoreVersion(i,j){
+  if(!guard(canEdit(),"This role can't edit rules — viewing only."))return;
+  const r=currentApp.rules[i];
+  const prev=r.history[j];
+  r.history.unshift({text:r.text,when:"just now"});
+  r.text=prev.text;
+  r.version=(r.version||1)+1;
+  logActivity("rule",currentApp.name,`Restored to an earlier version (now v${r.version})`);
+  renderManageBody();
+}
+function toggleRule(i,sw){
+  if(!guard(canEdit(),"This role can't turn rules on or off."))return;
+  sw.classList.toggle("off");
+  const r=currentApp.rules[i];
+  r.live=!sw.classList.contains("off");
+  const chip=document.getElementById(`rchip-${i}`);
+  chip.className=`live-chip ${r.live?'':'paused'}`;
+  chip.innerHTML=`<i></i>${r.live?'LIVE':'PAUSED'}`;
+  document.getElementById(`rrow-${i}`).classList.toggle("paused",!r.live);
+  document.getElementById("m-count").textContent=`${currentApp.rules.filter(x=>x.live).length} live · ${currentApp.rules.length} total`;
+  logActivity("rule",currentApp.name,r.live?"Rule resumed":"Rule paused");
+  renderChrome();
+}
+function mergeRules(){
+  if(!guard(canEdit(),"This role can't merge rules."))return;
+  const archived=currentApp.rules.length-1;
+  currentApp.rules=[currentApp.rules[0]];
+  currentApp.warn=false;
+  logActivity("system",currentApp.name,`Merged ${archived} duplicate rules`);
+  renderChrome();
+  renderManageBody(archived);
+}
+
+/* ============ ARCHITECT ============ */
+const ARCH_MAP=[
+  [/exit|leave|leaving|popup/i,"exit"],
+  [/countdown|timer|flash sale/i,"timer"],
+  [/back.?in.?stock|out of stock|restock/i,"bis"],
+  [/only \d|left in stock|low stock|stock counter|stock drops/i,"stock"],
+  [/progress|shipping progress/i,"fsb"],
+  [/announcement/i,"announce"],
+  [/review/i,"reviews"],
+  [/wishlist|save for later/i,"wish"],
+  [/upsell|add.?on|suggest/i,"upsell"],
+  [/quiz|question/i,"quiz"],
+  [/recommend/i,"recs"],
+  [/banner/i,"smart_banner"]
+];
+let archMatched=null,archText="",archDirty=false;
+function openArchitect(){
+  document.getElementById("crumb").textContent="Architect";
+  ["chk1","chk2","chk3","chk4","chk5"].forEach(id=>document.getElementById(id).classList.remove("done"));
+  document.getElementById("arch-result").classList.remove("show");
+  document.getElementById("arch-ta").value="";
+  show("screen-architect");
+}
+function archExample(btn){document.getElementById("arch-ta").value=btn.textContent.trim()}
+
+function archGuessPlace(raw,meta){
+  const t=raw.toLowerCase();
+  const by=(re)=>meta.places.find(p=>re.test(p[0]));
+  if(/cart/.test(t)){const h=by(/cart/);if(h)return h[0];}
+  if(/product/.test(t)){const h=by(/product/);if(h)return h[0];}
+  if(/home ?page/.test(t)){const h=by(/homepage/);if(h)return h[0];}
+  if(/top of/.test(t)){const h=by(/top/);if(h)return h[0];}
+  if(/bottom/.test(t)){const h=by(/bottom/);if(h)return h[0];}
+  return meta.tpls[0].f.place;
+}
+function archGuessMsg(raw,meta){
+  const q=raw.match(/["'\u201c]([^"'\u201d]{3,})["'\u201d]/);
+  if(q)return q[1];
+  return meta.tpls[0].f.msg;
+}
+function archCreate(){
+  const raw=document.getElementById("arch-ta").value.trim();
+  if(!raw)return;
+  archText=raw.charAt(0).toUpperCase()+raw.slice(1).replace(/\.?$/,".");
+  archDirty=false;
+  const hit=ARCH_MAP.find(([re])=>re.test(raw));
+  archMatched=findApp(hit?hit[1]:"smart_banner");
+  const meta=APP_PAGES[archMatched.app.id];
+
+  document.getElementById("arch-result").classList.remove("show");
+  ["chk1","chk2","chk3","chk4","chk5"].forEach(id=>document.getElementById(id).classList.remove("done"));
+  const steps=["chk1","chk2","chk3","chk4","chk5"];
+  steps.forEach((id,i)=>setTimeout(()=>{
+    document.getElementById(id).classList.add("done");
+    if(i===steps.length-1){
+      document.getElementById("arch-app-chip").innerHTML=`${archMatched.app.icon} Runs on: <b>${archMatched.app.name}</b> · ${STAGES[archMatched.stage].name} stage`;
+      const pl=document.getElementById("arch-place");
+      pl.innerHTML=meta.places.map(p=>`<option value="${esc(p[0])}">${esc(p[1])}</option>`).join("");
+      pl.value=archGuessPlace(raw,meta);
+      document.getElementById("arch-msg").value=archGuessMsg(raw,meta);
+      archRefresh(true);
+      document.getElementById("arch-result").classList.add("show");
+    }
+  },330*(i+1)));
+}
+function archPickZone(zone){
+  const meta=APP_PAGES[archMatched.app.id];
+  const hit=meta.places.find(p=>p[2]===zone);
+  if(hit){document.getElementById("arch-place").value=hit[0];archRefresh();}
+}
+function archRefresh(initial){
+  if(!archMatched)return;
+  if(!initial)archDirty=true;
+  const meta=APP_PAGES[archMatched.app.id];
+  const place=document.getElementById("arch-place").value;
+  renderPmapInto("arch-pmap",meta,place,"archPickZone");
+  renderMsgCheck("arch-msg-check","arch-msg","archRefresh");
+  const msg=document.getElementById("arch-msg").value;
+  const finalText=archDirty
+    ?`${meta.verb} "${msg}" ${place}, on every visit.`
+    :archText;
+  document.getElementById("arch-rule-text").textContent=finalText;
+}
+function archDeploy(){
+  if(!archMatched)return;
+  if(!guard(canEdit(),"This role can't approve rules to go live."))return;
+  const app=archMatched.app;
+  const meta=APP_PAGES[app.id];
+  const msg=document.getElementById("arch-msg").value;
+  const place=document.getElementById("arch-place").value;
+  const text=document.getElementById("arch-rule-text").textContent;
+  const wasOff=!app.on;
+  const r={text,live:true,id:"RUL_"+Math.random().toString(16).slice(2,10),f:{msg,val:meta.tpls[0].f.val,place,freq:"on every visit",style:"standard"}};
+  app.on=true;app.rules.push(r);
+  currentApp=app;currentStageKey=archMatched.stage;
+  lastCreated={app,idx:app.rules.length-1,stageKey:archMatched.stage};
+  fillSuccess(
+    wasOff?`${app.name} is live on your store`:`New rule added to ${app.name}`,
+    "Exactly as you approved it — this is the instruction your store now follows:",r);
+  renderChrome();
+  show("screen-success");
+}
+
+/* ============ NORDYX SPY ============ */
+const SPY_INSIGHTS=[
+  {icon:"🚚", fact:"They push free shipping hard — threshold at $75, sticky bar on every page.", do:"Answer with your own free-shipping bar. Yours is already live — consider testing $50 vs $75.", stage:"convert", appId:"fsb", cta:"Open yours"},
+  {icon:"⭐", fact:"Their reviews do the selling — stars and quotes on every product page.", do:"You have reviews too; they're just not displayed. Turn on Review Hub in 2 minutes.", stage:"trust", appId:"reviews", cta:"Set it up"},
+  {icon:"🚪", fact:"They recover leaving visitors with a 10% exit offer.", do:"You currently let those visitors go. An exit offer takes 60 seconds to add.", stage:"retain", appId:"exit", cta:"Set it up"},
+  {icon:"✨", fact:"Customers complain in reviews about not finding the right variant.", do:"That's a gap you can win on — a short product-finder quiz guides shoppers to the right fit.", stage:"guide", appId:"quiz", cta:"Set it up"}
+];
+function openSpy(){
+  document.getElementById("crumb").textContent="Nordyx Spy";
+  ["spy1","spy2","spy3","spy4"].forEach(id=>document.getElementById(id).classList.remove("done"));
+  document.getElementById("spy-result").classList.remove("show");
+  show("screen-spy");
+}
+function spyPick(url){document.getElementById("spy-url").value="https://"+url}
+function spyRun(){
+  const url=document.getElementById("spy-url").value.trim()||"https://gymshark.com";
+  const name=url.replace(/^https?:\/\//,"").replace(/\/.*$/,"");
+  document.getElementById("spy-result").classList.remove("show");
+  ["spy1","spy2","spy3","spy4"].forEach(id=>document.getElementById(id).classList.remove("done"));
+  ["spy1","spy2","spy3","spy4"].forEach((id,i)=>setTimeout(()=>{
+    document.getElementById(id).classList.add("done");
+    if(i===3){
+      document.getElementById("spy-result-title").textContent=`Briefing — ${name}`;
+      document.getElementById("spy-insights").innerHTML=SPY_INSIGHTS.map(x=>{
+        const appOn=findApp(x.appId).app.on;
+        return `
+        <div class="insight">
+          <div class="i-ico">${x.icon}</div>
+          <div class="i-body">
+            <div class="i-fact">${x.fact}<span class="stage-tag">${STAGES[x.stage].name.toUpperCase()}</span></div>
+            <div class="i-do">${x.do}</div>
+          </div>
+          <button class="btn btn-sm ${appOn?'':'btn-primary'}" onclick="${appOn?`openManage('${x.appId}','${x.stage}')`:`openApp('${x.appId}','${x.stage}')`}">${appOn?'Open yours':x.cta} →</button>
+        </div>`;
+      }).join("");
+      document.getElementById("spy-result").classList.add("show");
+    }
+  },420*(i+1)));
+}
+
+/* ============ EXPERIMENTS ============ */
+const EXP_TPLS=[
+  {name:"Banner text", appId:"smart_banner", field:"msg", a:"You are only $15 away from a mystery gift!", b:"Free gift unlocked — just $15 more!", metric:"clicks"},
+  {name:"Shipping threshold", appId:"fsb", field:"val", a:"$50", b:"$75", metric:"checkouts started"},
+  {name:"Countdown wording", appId:"timer", field:"msg", a:"Flash sale ends in", b:"Only hours left — flash sale ends in", metric:"add-to-carts"},
+  {name:"Exit offer depth", appId:"exit", field:"val", a:"10%", b:"15%", metric:"carts recovered"},
+  {name:"Upsell placement", appId:"upsell", field:"place", a:"in the cart drawer", b:"inline on the cart page", metric:"add-to-carts"},
+  {name:"Review headline", appId:"reviews", field:"msg", a:"Rated 4.8 by 214 customers", b:"★★★★★ Loved by 214 customers", metric:"add-to-carts"}
+];
+let expRunningCount=0,expEditingIdx=null,expRunning={};
+
+function expDefaultF(t){
+  const base=APP_PAGES[t.appId].tpls[0].f;
+  return {...base};
+}
+function expPreview(appId,f){return APP_PAGES[appId].prev(f)}
+
+function openExperiments(){
+  document.getElementById("crumb").textContent="Experiments";
+  expEditingIdx=null;
+  renderExpGrid();
+  renderExpRuns();
+  show("screen-exp");
+}
+function renderExpGrid(){
+  document.getElementById("exp-tpls").innerHTML=EXP_TPLS.map((t,i)=>{
+    if(expRunning[i])return"";
+    const fA=expDefaultF(t);
+    const fB={...fA,[t.field]:t.b};
+    if(expEditingIdx===i){
+      return `
+      <div class="exp-editor">
+        <h4>🧪 ${t.name} — set up your challenger</h4>
+        <div class="exp-editor-grid">
+          <div class="exp-side">
+            <div class="es-label">VERSION A · WHAT YOU HAVE TODAY</div>
+            <div class="store-mock"><div class="store-bar"><i></i><i></i><i></i></div><div class="store-stage">${expPreview(t.appId,fA)}</div></div>
+          </div>
+          <div class="exp-side b">
+            <div class="es-label">VERSION B · YOUR CHALLENGER</div>
+            <div class="store-mock"><div class="store-bar"><i></i><i></i><i></i></div><div class="store-stage" id="exp-edit-preview">${expPreview(t.appId,fB)}</div></div>
+            <input id="exp-edit-field" value="${esc(t.b)}" oninput="expEditPreview(${i})">
+          </div>
+        </div>
+        <div class="exp-metric">Winner is decided by: <b>${t.metric}</b> · shoppers split 50/50 · stops itself at a clear winner</div>
+        <div style="display:flex;gap:10px;justify-content:center">
+          <button class="btn btn-primary" onclick="expStart(${i})">Start this test →</button>
+          <button class="btn" onclick="expEditingIdx=null;renderExpGrid()">Cancel</button>
+        </div>
+      </div>`;
+    }
+    return `
+    <div class="exp-card">
+      <div class="exp-card-top">
+        <div class="a-icon">${STAGES[findApp(t.appId).stage].icon}</div>
+        <div><div class="e-name">${t.name}</div><div class="e-target">${findApp(t.appId).app.name}</div></div>
+      </div>
+      <div class="exp-mini">
+        <div class="m-half">A</div>
+        <div class="m-half b">B</div>
+      </div>
+      <button class="btn btn-sm" onclick="expEditingIdx=${i};renderExpGrid()">Set up this test →</button>
+    </div>`;
+  }).join("");
+}
+function expEditPreview(i){
+  const t=EXP_TPLS[i];
+  const val=document.getElementById("exp-edit-field").value;
+  const f={...expDefaultF(t),[t.field]:val};
+  document.getElementById("exp-edit-preview").innerHTML=expPreview(t.appId,f);
+  t._bVal=val;
+}
+function expStart(i){
+  const t=EXP_TPLS[i];
+  const bVal=t._bVal??t.b;
+  expRunning[i]={bVal,seenA:12,seenB:11,winner:"b"};
+  expRunningCount++;
+  document.getElementById("exp-running").textContent=expRunningCount;
+  expEditingIdx=null;
+  renderExpGrid();
+  renderExpRuns();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+function expStop(i){
+  delete expRunning[i];
+  expRunningCount=Math.max(0,expRunningCount-1);
+  document.getElementById("exp-running").textContent=expRunningCount;
+  renderExpRuns();
+  renderExpGrid();
+}
+function renderExpRuns(){
+  const wrap=document.getElementById("exp-run-wrap");
+  const keys=Object.keys(expRunning);
+  if(!keys.length){wrap.innerHTML="";return;}
+  wrap.innerHTML=keys.map(k=>{
+    const i=+k,t=EXP_TPLS[i],r=expRunning[i];
+    const fA=expDefaultF(t);
+    const fB={...fA,[t.field]:r.bVal};
+    const total=r.seenA+r.seenB;
+    const pctA=Math.round(r.seenA/total*100),pctB=100-pctA;
+    return `
+    <div class="exp-run">
+      <div class="exp-run-head"><h3>🧪 ${t.name} — running now</h3></div>
+      <div class="e-sub">${findApp(t.appId).app.name} · started just now · deciding by ${t.metric}</div>
+      <div class="exp-bars">
+        <div class="exp-bar">
+          <div class="exp-bar-head">Version A — today</div>
+          <div class="store-mock"><div class="store-bar"><i></i><i></i><i></i></div><div class="store-stage">${expPreview(t.appId,fA)}</div></div>
+          <div class="exp-metric-row"><span>${r.seenA} seen</span><div class="bar"><i style="width:${pctA}%"></i></div><span>${pctA}%</span></div>
+        </div>
+        <div class="exp-bar ${r.winner==='b'?'winner':''}">
+          <div class="exp-bar-head">Version B — challenger${r.winner==='b'?' <span class="exp-winner-tag">TRENDING ↑</span>':''}<button class="edit-b" onclick="expReEdit(${i})">Edit</button></div>
+          <div class="store-mock"><div class="store-bar"><i></i><i></i><i></i></div><div class="store-stage">${expPreview(t.appId,fB)}</div></div>
+          <div class="exp-metric-row"><span>${r.seenB} seen</span><div class="bar"><i style="width:${pctB}%"></i></div><span>${pctB}%</span></div>
+        </div>
+      </div>
+      <div class="exp-note">It will quietly collect results and <b>pause itself when there's a clear winner</b>. Nothing becomes permanent until you approve. Stop anytime — your store goes back to exactly how it was.</div>
+      <div style="margin-top:12px"><button class="btn btn-sm" onclick="expStop(${i})">Stop this test</button></div>
+    </div>`;
+  }).join("");
+}
+function expReEdit(i){
+  expStop(i);
+  expEditingIdx=i;
+  renderExpGrid();
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ============ ANALYTICS ============ */
+const STAGE_STATS={
+  surface:{views:1840,clicks:96},
+  guide:{views:0,clicks:0},
+  convert:{views:2210,clicks:301},
+  optimize:{views:0,clicks:0},
+  trust:{views:0,clicks:0},
+  retain:{views:0,clicks:0}
+};
+const APP_STATS={
+  smart_banner:{views:212,clicks:14,spark:[3,5,4,6,8,5,7]},
+  fsb:{views:1980,clicks:260,spark:[8,9,7,10,12,11,13]},
+  timer:{views:230,clicks:41,spark:[2,4,5,3,6,7,8]}
+};
+function openAnalytics(){
+  document.getElementById("crumb").textContent="Analytics";
+
+  const nk=nextStageKey();
+  const heroStage=nk||"trust";
+  document.getElementById("an-hero-title").textContent=nk?`Your biggest opportunity: ${STAGES[heroStage].name}`:"Every stage has coverage";
+  document.getElementById("an-hero-body").textContent=nk
+    ?`24 cart sessions ended without checkout this week, worth roughly $1,240 in cart value — and there's currently no recovery mechanism in the ${STAGES[heroStage].name} stage.`
+    :`Every stage has coverage — look at Experiments next to sharpen what's already live.`;
+  document.getElementById("an-hero-btn").onclick=()=>goOverview(heroStage);
+
+  const maxViews=Math.max(...ORDER.map(k=>STAGE_STATS[k].views),1);
+  document.getElementById("an-stage-rows").innerHTML=ORDER.map(k=>{
+    const st=STAGE_STATS[k],pct=Math.round(st.views/maxViews*100);
+    return `
+    <div class="an-stage-row" onclick="goOverview('${k}')">
+      <div class="an-stage-ico">${STAGES[k].icon}</div>
+      <div class="an-stage-name">${STAGES[k].name}</div>
+      <div class="an-stage-bar-wrap"><div class="an-stage-bar" style="width:${st.views?pct:0}%"></div></div>
+      <div class="an-stage-num">${st.views?`<b>${st.views.toLocaleString()}</b> views · ${st.clicks} clicks`:'No data yet'}</div>
+    </div>`;
+  }).join("");
+
+  const BENCH={surface:65,guide:20,convert:80,optimize:15,trust:40,retain:35};
+  document.getElementById("bench-rows").innerHTML=ORDER.map(k=>{
+    const you=stageState(k)==="none"?0:stageState(k)==="part"?50:100;
+    const avg=BENCH[k];
+    return `
+    <div class="bench-row">
+      <div class="bench-name">${STAGES[k].name}</div>
+      <div class="bench-track">
+        <div class="bench-avg" style="left:${Math.max(0,avg-12)}%;width:24%"></div>
+        <div class="bench-you" style="left:${you}%"></div>
+      </div>
+      <div style="font-size:11.5px;color:var(--ink-3);width:80px;text-align:right">${you>=avg?'On pace':'Below typical'}</div>
+    </div>`;
+  }).join("");
+
+  const activeApps=[];
+  ORDER.forEach(k=>STAGES[k].apps.forEach(a=>{if(a.on&&APP_STATS[a.id])activeApps.push({...a,stage:k,stats:APP_STATS[a.id]});}));
+  activeApps.sort((a,b)=>b.stats.views-a.stats.views);
+  document.getElementById("an-apps-grid").innerHTML=activeApps.map(a=>{
+    const max=Math.max(...a.stats.spark);
+    return `
+    <div class="an-app-card">
+      <div class="an-app-top"><div class="a-icon">${a.icon}</div><b>${a.name}</b></div>
+      <div class="an-app-stats">
+        <div><b>${a.stats.views.toLocaleString()}</b>views</div>
+        <div><b>${a.stats.clicks}</b>clicks</div>
+        <div><b>${(a.stats.clicks/a.stats.views*100).toFixed(1)}%</b>CTR</div>
+      </div>
+      <div class="an-sparkline">${a.stats.spark.map(v=>`<i style="height:${Math.max(8,v/max*100)}%"></i>`).join("")}</div>
+    </div>`;
+  }).join("");
+
+  const insights=[];
+  if(STAGES.convert.apps.find(a=>a.id==="fsb").warn){
+    insights.push({type:"warn",icon:"⚠️",title:"22 duplicate rules are splitting your Convert data",body:"Merging them won't just clean up — it'll make this chart accurate.",cta:"Review & merge",action:"openManage('fsb','convert')"});
+  }
+  if(!STAGES.retain.apps.find(a=>a.id==="exit").on){
+    insights.push({type:"warn",icon:"🚪",title:"Retain has zero coverage — and Convert is strong",body:"Historically, stores see the fastest lift by adding an exit offer right when Convert is already working.",cta:"Set it up",action:"openApp('exit','retain')"});
+  }
+  if(STAGES.surface.apps.find(a=>a.id==="smart_banner").on){
+    insights.push({type:"good",icon:"✅",title:"Smart Banner is converting well",body:"6.6% click-through is above typical — a good candidate to A/B test for even more.",cta:"Test it",action:"openExperiments()"});
+  }
+  document.getElementById("an-insights").innerHTML=insights.map(x=>`
+    <div class="an-insight ${x.type}">
+      <span class="ai-ico">${x.icon}</span>
+      <div class="ai-body"><b>${x.title}</b>${x.body}</div>
+      <button class="btn btn-sm" onclick="${x.action}">${x.cta} →</button>
+    </div>`).join("");
+
+  show("screen-analytics");
+}
+
+/* ============ SAFETY ============ */
+function openSafety(){
+  document.getElementById("crumb").textContent="Safety";
+  document.getElementById("sf-pauseall").classList.toggle("off",!globalPause);
+  document.getElementById("sf-budget").classList.toggle("off",!globalBudget);
+  renderSafety();
+  show("screen-safety");
+}
+function renderSafety(){
+  let active=0,paused=0;
+  const rows=[];
+  ORDER.forEach(k=>STAGES[k].apps.forEach(a=>{
+    if(!a.on)return;
+    a.rules.forEach(r=>{
+      if(r.live)active++;else paused++;
+      rows.push({stage:k,app:a,rule:r});
+    });
+  }));
+  document.getElementById("sf-active").textContent=active;
+  document.getElementById("sf-paused").textContent=paused;
+  document.getElementById("sf-conflicts").textContent=globalOverlayConflicts().length>=2?globalOverlayConflicts().length:0;
+  document.getElementById("safety-list").innerHTML=rows.map((row,i)=>`
+    <div class="safety-row">
+      <span>${row.app.icon}</span>
+      <div>
+        <div>${esc(row.rule.text)}</div>
+        <div class="rr-id">${row.app.name} · ${STAGES[row.stage].name}</div>
+      </div>
+      <div class="rr-right">
+        <span class="live-chip ${row.rule.live?'':'paused'}"><i></i>${row.rule.live?'LIVE':'PAUSED'}</span>
+        <button class="switch ${row.rule.live?'':'off'}" onclick="safetyToggle('${row.app.id}',${row.app.rules.indexOf(row.rule)},this)"><i></i></button>
+      </div>
+    </div>`).join("");
+}
+function safetyToggle(appId,ruleIdx,sw){
+  if(!guard(canEdit(),"This role can't turn rules on or off."))return;
+  const a=findApp(appId).app;
+  sw.classList.toggle("off");
+  a.rules[ruleIdx].live=!sw.classList.contains("off");
+  logActivity("rule",a.name,a.rules[ruleIdx].live?"Rule resumed":"Rule paused");
+  renderChrome();renderSafety();
+}
+function toggleGlobalPause(sw){
+  if(!guard(canManageSafety(),"Only the Owner can pause the whole store."))return;
+  sw.classList.toggle("off");
+  globalPause=!sw.classList.contains("off");
+  logActivity("system","Whole store",globalPause?"All rules paused":"All rules resumed");
+}
+function toggleBudget(sw){
+  if(!guard(canManageSafety(),"Only the Owner can change the experience budget."))return;
+  sw.classList.toggle("off");
+  globalBudget=!sw.classList.contains("off");
+  logActivity("system","Whole store",globalBudget?"Experience budget turned on":"Experience budget turned off");
+}
+
+/* ============ ACTIVITY ============ */
+const ACT_TAGS={rule:"Rule Changes",system:"System Events",ai:"AI Generated"};
+let actFilter="all";
+function openActivity(){
+  document.getElementById("crumb").textContent="Activity";
+  renderActivity();
+  show("screen-activity");
+}
+function setActFilter(f){actFilter=f;renderActivity()}
+function renderActivity(){
+  document.getElementById("act-filters").innerHTML=
+    `<button class="act-chip ${actFilter==='all'?'on':''}" onclick="setActFilter('all')">All Changes</button>`+
+    Object.entries(ACT_TAGS).map(([k,v])=>`<button class="act-chip ${actFilter===k?'on':''}" onclick="setActFilter('${k}')">${v}</button>`).join("");
+  const rows=ACTIVITY_LOG.filter(e=>actFilter==="all"||e.type===actFilter);
+  document.getElementById("act-table").innerHTML=
+    `<div class="act-row head"><span>When</span><span>Type</span><span>Target</span><span>Details</span></div>`+
+    rows.map(e=>`
+    <div class="act-row">
+      <span>${e.when}</span>
+      <span class="act-tag ${e.type}">${ACT_TAGS[e.type]||'System'}</span>
+      <span>${esc(e.target)}</span>
+      <span>${esc(e.details)}</span>
+    </div>`).join("");
+}
+
+/* ============ SHARE + DIGEST ============ */
+function shareLink(btn){
+  const old=btn.textContent;
+  btn.textContent="✓ Link copied";
+  setTimeout(()=>btn.textContent=old,1600);
+}
+function openDigest(){
+  const nk=nextStageKey();
+  const running=Object.keys(expRunning).length;
+  document.getElementById("digest-body").innerHTML=`
+    <div class="digest-item">👋 <span><b>Hi Yuval</b> — here's what happened on nordyx-bwffg3kf this week.</span></div>
+    <div class="digest-item">📈 <span><b>212 impressions</b> across your live apps, up 4% from last week.</span></div>
+    <div class="digest-item">${nk?`🎯 <span><b>${STAGES[nk].name} is still exposed</b> — “${STAGES[nk].q}”. This is the single highest-leverage gap right now.</span>`:`✅ <span>Every stage of your journey has coverage.</span>`}</div>
+    <div class="digest-item">${running?`🧪 <span><b>${running} experiment${running>1?'s':''} running</b> — check back soon for a winner.</span>`:`🧪 <span>No experiments running — Convert has enough traffic to start one.</span>`}</div>
+    <div class="digest-item">🛡️ <span>Nothing needs your attention on Safety this week.</span></div>
+    <a class="digest-cta" href="#" onclick="closeDigest();goOverview();return false;">Open your dashboard →</a>`;
+  document.getElementById("digest-modal").classList.remove("hidden");
+}
+function closeDigest(){document.getElementById("digest-modal").classList.add("hidden")}
+
+/* ============ MY STORES ============ */
+function myHealthScore(){
+  const live=totals();
+  const covered=ORDER.filter(k=>stageState(k)!=="none").length;
+  return Math.min(100,Math.round(covered/6*60+Math.min(live,10)*4));
+}
+let STORES=[
+  {id:"me", name:"nordyx", domain:"nordyx-bwffg3kf.myshopify.com", plan:"Pro", status:"Active", isMe:true},
+  {id:"bulletproof", name:"Bulletproof Coffee Co.", domain:"bulletproof-coffee.myshopify.com", plan:"Starter", status:"Active",
+    health:58, rulesActive:6, appsActive:4, lastActive:"2 days ago",
+    stages:{surface:"part",guide:"none",convert:"full",optimize:"none",trust:"part",retain:"none"},
+    events:[{when:"2d ago",what:"Rule created — Free shipping banner"},{when:"5d ago",what:"App added — Countdown Timer"},{when:"1w ago",what:"Store connected"}]},
+  {id:"alpine", name:"Alpine Gear Supply", domain:"alpinegear.myshopify.com", plan:"Pro", status:"Trial",
+    health:24, rulesActive:1, appsActive:1, lastActive:"11 days ago",
+    stages:{surface:"none",guide:"none",convert:"part",optimize:"none",trust:"none",retain:"none"},
+    events:[{when:"11d ago",what:"Rule created — Smart Banner"},{when:"14d ago",what:"Store connected · trial started"}]}
+];
+function openStores(){
+  document.getElementById("crumb").textContent="My Stores";
+  renderStores();
+  show("screen-stores");
+}
+function healthClass(h){return h>=60?"good":h>=35?"mid":"low"}
+function renderStores(){
+  const q=(document.getElementById("stores-search")?.value||"").toLowerCase();
+  const st=document.getElementById("stores-filter-status")?.value||"";
+  const list=STORES.filter(s=>{
+    const matchQ=!q||s.name.toLowerCase().includes(q)||s.domain.toLowerCase().includes(q);
+    const matchS=!st||s.status===st;
+    return matchQ&&matchS;
+  });
+  document.getElementById("stores-list").innerHTML=list.map(s=>{
+    const health=s.isMe?myHealthScore():s.health;
+    const rules=s.isMe?totals():s.rulesActive;
+    return `
+    <div class="store-card">
+      <div class="store-ico">${s.name[0].toUpperCase()}</div>
+      <div>
+        <div class="store-name">${esc(s.name)}${s.isMe?'<span class="you-badge">YOU</span>':''}</div>
+        <div class="store-domain">${esc(s.domain)}</div>
+      </div>
+      <div class="store-meta">
+        <div><span class="store-plan">${s.plan}</span></div>
+        <div><span class="store-status ${s.status==='Active'?'active':'trial'}">${s.status}</span></div>
+        <div><span class="health-dot ${healthClass(health)}"></span>${health}<span style="color:var(--ink-3)"> health</span></div>
+        <div><b>${rules}</b><span style="color:var(--ink-3);font-size:11px">rules active</span></div>
+      </div>
+      <button class="btn btn-primary btn-sm" onclick="${s.isMe?'goOverview()':`openStoreDetail('${s.id}')`}">${s.isMe?'Open dashboard':'View →'}</button>
+    </div>`;
+  }).join("")||`<div style="padding:30px;text-align:center;color:var(--ink-3)">No stores match that search.</div>`;
+}
+function addStoreMock(){
+  showToast("🔌 This is where you'd connect a new client's store via Shopify OAuth.");
+}
+function openStoreDetail(id){
+  const s=STORES.find(x=>x.id===id);if(!s)return;
+  document.getElementById("crumb").textContent=`My Stores › ${s.name}`;
+  document.getElementById("sd-name").textContent=s.name;
+  document.getElementById("sd-sub").textContent=`${s.domain} · ${s.plan} plan · ${s.status}`;
+  document.getElementById("sd-kpis").innerHTML=`
+    <div class="detail-kpi"><b>${s.health}</b><span>Health score</span></div>
+    <div class="detail-kpi"><b>${s.appsActive}</b><span>Apps active</span></div>
+    <div class="detail-kpi"><b>${s.rulesActive}</b><span>Rules active</span></div>
+    <div class="detail-kpi"><b>${s.lastActive}</b><span>Last active</span></div>`;
+  document.getElementById("sd-stage-rows").innerHTML=ORDER.map(k=>{
+    const st=s.stages[k];
+    const label=st==="full"?"Covered":st==="part"?"Partial":"Exposed";
+    const color=st==="full"?"var(--green)":st==="part"?"var(--amber)":"#C9C9DC";
+    return `<div class="an-stage-row" style="cursor:default">
+      <div class="an-stage-ico">${STAGES[k].icon}</div>
+      <div class="an-stage-name">${STAGES[k].name}</div>
+      <div class="an-stage-bar-wrap"><div class="an-stage-bar" style="width:${st==='full'?100:st==='part'?50:6}%;background:${color}"></div></div>
+      <div class="an-stage-num">${label}</div>
+    </div>`;
+  }).join("");
+  document.getElementById("sd-events").innerHTML=s.events.map(e=>`
+    <div class="rrow"><div class="rr-text">${esc(e.what)}</div><span style="margin-left:auto;color:var(--ink-3);font-size:11.5px">${e.when}</span></div>`).join("");
+  show("screen-store-detail");
+}
+
+/* ============ SETTINGS ============ */
+function openSettings(){
+  document.getElementById("crumb").textContent="Settings";
+  document.getElementById("webhook-table").innerHTML=[
+    ["app/uninstalled","Mark store uninstalled, soft-delete configs","Apr 12, 2026"],
+    ["shop/update","Sync currency, plan, timezone","23h ago"],
+    ["customers/data_request","GDPR — return any customer data","Apr 28, 2026"],
+    ["customers/redact","GDPR — purge customer-keyed data","Apr 28, 2026"],
+    ["shop/redact","GDPR — purge all data 48h after uninstall","Apr 28, 2026"]
+  ].map(([topic,purpose,when])=>`
+    <div class="rrow">
+      <div><div class="rr-text" style="font-family:'JetBrains Mono';font-size:12px">${topic}</div><div class="rr-id">${purpose}</div></div>
+      <span style="margin-left:auto;font-size:11.5px;color:var(--ink-3)">${when}</span>
+      <span class="live-chip">Verified</span>
+    </div>`).join("");
+  show("screen-settings");
+}
+
+/* ============ NAV ============ */
+function show(id){
+  ["screen-overview","screen-app","screen-success","screen-manage","screen-architect","screen-spy","screen-exp","screen-analytics","screen-safety","screen-activity","screen-team","screen-stores","screen-store-detail","screen-settings"].forEach(s=>
+    document.getElementById(s).classList.toggle("hidden",s!==id));
+  window.scrollTo({top:0});
+}
+function goOverview(stageKey){
+  document.getElementById("crumb").textContent="Overview";
+  renderChrome();
+  selectStage(stageKey||lastStageKey);
+  show("screen-overview");
+}
+
+/* ============ INIT ============ */
+renderChrome();
+selectStage("surface");
+renderRoleBanner();
+renderTeam();
+</script>
+</body>
+</html>
